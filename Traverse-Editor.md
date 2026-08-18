@@ -2,10 +2,11 @@
 
 **Ribbon:** Survey → Traverse
 
-![Traverse Editor with closure analysis](https://raw.githubusercontent.com/chetjones003/GoSurvey/master/site/img/traverse.png)
+![Traverse Editor](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/10-traverse.png)
 
-*The Traverse Editor with a leg expanded, the face-averaged per-set statistics below it, and the
-Traverse Closure Analysis window open on the Least Squares results.*
+*The Traverse Editor after importing `samples/closed_loop_trav.fbk`: starting station, three legs
+with their computed bearings and coordinates, and the closure summary in green —
+`ΔE=0.0066 ΔN=0.0056 Linear=0.0087 1:252482`.*
 
 The Traverse Editor works from **raw field observations** — horizontal angles, distances, vertical
 angles — rather than reduced coordinates. It computes traverse coordinates, runs a least-squares
@@ -91,6 +92,11 @@ shows up here before it ever reaches the closure.
 ## Closure
 
 Press **Calculate Closure…** to open **Traverse Closure Analysis**.
+
+![Traverse Closure Analysis](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/10b-traverse-closure.png)
+
+*Closure Analysis on the sample field book: unadjusted misclosure and precision on the left, the
+least-squares result on the right.*
 
 > *Open the closure analysis: unadjusted misclosure beside a weighted least-squares adjustment,
 > with per-observation residuals.*

@@ -148,6 +148,11 @@ instead of two.
 
 Set in the **Drawing Units** dialog — type `UNITS`, `UN`, or `DDUNITS`.
 
+![Drawing Units dialog](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/04-drawing-units.png)
+
+*Note the **Sample Output** box at the bottom: it previews a coordinate and an angle in the formats
+you have chosen, before you accept them.*
+
 | Setting | Controls |
 |---|---|
 | **Length → Precision** | Decimal places for coordinates, distances, and lengths across the status bar, Properties, dynamic input, and reports |

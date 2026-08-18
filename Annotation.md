@@ -133,10 +133,12 @@ bottom opens the full dialog.
 
 ### The Text Style dialog
 
+![Text Style manager](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/05-text-style.png)
+
 | Area | Fields |
 |---|---|
 | **Styles:** | The list of styles, with **All styles** filtering |
-| **Font** | Font Name, Font Style (Regular / Bold / Italic / Bold Italic) |
+| **Font** | Font Name (`(default)` unless set), **Use Big Font**, Font Style (Regular / Bold / Italic / Bold Italic) |
 | **Size** | Height, **Annotative** |
 | **Effects** | Backwards, Oblique Angle |
 | **Preview** | Live `AaBb12` sample |

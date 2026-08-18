@@ -1,9 +1,10 @@
 # User Interface
 
-![GoSurvey main window](https://raw.githubusercontent.com/chetjones003/GoSurvey/master/samples/Screenshot1.png)
+![GoSurvey main window](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/01-main-window.png)
 
-*The main window with imported DXF geometry. This capture shows the **classic command dock**; the
-default is now a floating command bar over the viewport.*
+*The main window with a survey point set loaded: ribbon on top, Properties docked left, the
+floating command bar over the viewport, the ViewCube top right, and the status bar along the
+bottom.*
 
 The window is laid out top to bottom: **menu bar**, **ribbon**, **drawing tabs**, **drawing
 viewport** (with the **Properties / Reports** panel docked left), **command line**, and the
@@ -46,6 +47,8 @@ Only three menus. Almost everything else is on the ribbon or the command line.
 The Undo item names the action it will reverse, for example *Undo: Edit hatch*.
 
 ### View
+
+![View menu](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/14-view-menu.png)
 
 | Item | Shortcut | What it does |
 |---|---|---|

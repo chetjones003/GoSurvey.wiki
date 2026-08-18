@@ -3,10 +3,11 @@
 A **layout** is a sheet. It has a paper size, an orientation, its own geometry drawn in paper
 inches, and **viewports** — windows onto model space at a chosen scale.
 
-![Layout with viewports](https://raw.githubusercontent.com/chetjones003/GoSurvey/master/site/img/plat.png)
+![Paper layout](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/15-paper-layout.png)
 
-*A paper layout: the sheet with its printable-area margins, a plat shown through a viewport, and the
-`Layout1` tab beside `Model` on the status bar.*
+*A paper layout. Note what changed: the ribbon has collapsed to the contextual **Layout** section
+(Rect VP, Poly VP — greyed out — Plot, Batch), the status bar reads **PAPER**, and `Layout1` is the
+active tab beside `Model`.*
 
 ---
 

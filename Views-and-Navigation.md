@@ -92,9 +92,16 @@ How the viewport draws.
 
 | Style | Effect |
 |---|---|
-| **2D Wireframe** | Every edge visible, no depth testing — the classic CAD view |
-| **Hidden** | Near geometry hides far geometry |
-| **Shaded** | Filled surfaces lit from the camera |
+| **2D Wireframe** | Every edge visible, no depth testing — the classic CAD view. Draw order decides what sits on top |
+| **Hidden** | Depth testing on, so near geometry hides far geometry |
+| **Shaded** | Depth testing on, **plus** lit fills for imported meshes and hatches |
+
+**What "Shaded" actually fills.** Only two things: **imported meshes** (`IMPORTMODEL`) and
+**hatches / filled regions**. It does **not** fill TIN surfaces — those are drawn as triangle edges
+in all three styles, so switching styles on a surface changes nothing you can see. See
+[[Known Limitations]].
+
+On a purely 2D drawing the three styles also look alike, because nothing occludes anything.
 
 Usage:
 
@@ -107,7 +114,8 @@ VISUALSTYLE            ← reports the current value and the options
 A bare `VISUALSTYLE` answers `Visual style = 2D Wireframe. Usage: VS 2D | HIDDEN | SHADED.` and
 anything unrecognised answers `VISUALSTYLE — enter 2D, HIDDEN or SHADED.`
 
-**Shaded** is what makes a TIN surface readable. Combine it with `ORBIT`.
+To read a **TIN surface** in three dimensions, use `ORBIT` — not the visual style. Tilting the view
+is what exposes elevation, spikes, and bad shots.
 
 ---
 
@@ -187,7 +195,7 @@ The log confirms `UI layout: saved as "<name>"` and `UI layout: switched to "<na
 | The drawing looks stale | GPU cache | `REGEN` / `RE` |
 | ORBIT will not start | You are in a paper layout | Switch to model space |
 | Lines that should cross do not connect | They are at different elevations | Orbit to check, and see [[Object Snaps]] on apparent intersections |
-| A surface is a flat mess of triangle edges | The visual style is 2D Wireframe | Set **Visual style** to **Shaded** |
+| A surface is a flat mess of triangle edges | Surfaces render as edges in every style; `SHADED` does not fill them | Expected. `ORBIT` to read the shape |
 | Panels are in the wrong place | Layout drift | **View → Reset layout** |
 
 ---

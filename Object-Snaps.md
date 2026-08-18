@@ -20,16 +20,24 @@ point lands on a real endpoint or intersection instead of near it.
 **Right-click the `OSNAP` button** on the status bar for a checklist, or open
 **Settings → Drafting**. Both edit the same eight toggles.
 
-| Snap | Snaps to | Priority |
-|---|---|---|
-| **Endpoint** | The ends of lines, arcs, polyline segments | Highest |
-| **Intersection** | Points where two objects **genuinely meet in 3D** — their paths cross in plan *and* their elevations agree there | Highest |
-| **Center** | The centre of a circle or ellipse | High |
-| **Survey point** | The marker position of a survey point | High |
-| **Midpoint** | The middle of a line or polyline segment | Medium |
-| **Geometric center** | The centroid of a closed polyline | Medium |
-| **Apparent intersection** | Points where objects cross **as seen in the current view** but need not meet in space | Medium |
-| **Perpendicular** | The foot of a perpendicular from a reference point onto an object | Lowest |
+![Object snap settings](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/13-options-drafting.png)
+
+| Snap | Snaps to | Default | Priority |
+|---|---|---|---|
+| **Endpoint** | The ends of lines, arcs, polyline segments | **On** | Highest |
+| **Intersection** | Points where two objects **genuinely meet in 3D** — their paths cross in plan *and* their elevations agree there | **On** | Highest |
+| **Center** | The centre of a circle or ellipse | **On** | High |
+| **Survey point** | The marker position of a survey point | **On** | High |
+| **Midpoint** | The middle of a line or polyline segment | **On** | Medium |
+| **Geometric center** | The centroid of a closed polyline | **Off** | Medium |
+| **Apparent intersection** | Points where objects cross **as seen in the current view** but need not meet in space | **Off** | Medium |
+| **Perpendicular** | The foot of a perpendicular from a reference point onto an object | **On** | Lowest |
+
+**Geometric center** and **Apparent intersection** ship **off** — if you want either, tick it first.
+
+Two related settings live in **Settings → Drafting**: **Aperture (screen px)** (default 14.0), how
+near the cursor must be for a snap to be offered, and **Snap indicator half-size (px)** (default
+15.0), the size of the glyph drawn at the candidate.
 
 When two candidates are equally close, the higher-priority one wins. **Grips of selected objects
 beat every geometry snap** and work regardless of the OSNAP toggle; no glyph is drawn for them.

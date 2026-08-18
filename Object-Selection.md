@@ -73,6 +73,8 @@ layer, or every survey point above a given elevation.
 QUICKSELECT — filter entities by type and property.
 ```
 
+![Quick Select](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/06-quick-select.png)
+
 ### The dialog
 
 | Field | Choices |

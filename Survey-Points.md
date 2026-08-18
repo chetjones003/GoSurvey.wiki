@@ -40,6 +40,8 @@ any zoom and any view orientation.
 The panel stays open and **every click in the drawing places a point** — there is no separate
 toggle to arm. Clicking an existing marker selects it rather than stacking a new point on it.
 
+![Create points panel](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/07-create-points.png)
+
 ### Panel fields
 
 | Field | What it does |
@@ -72,6 +74,8 @@ Press **Esc** to close the panel — the log says `Selection cleared; CREATEPOIN
 
 Opens **Viewpoints — survey database**, a table of every point with a footer count
 (`N point(s)`).
+
+![Viewpoints table](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/02-viewpoints.png)
 
 | Column | Editable |
 |---|---|

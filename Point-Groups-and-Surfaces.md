@@ -37,6 +37,11 @@ criterion.
 exactly one, everything else is literal. Case-insensitivity is deliberate — field codes are typed
 in the field, and `eg` meaning something different from `EG` would be a trap.
 
+![Point Groups](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/08-point-groups.png)
+
+*A group keyed on **Raw description matches** = `EG`, so office edits to the description cannot
+break it.*
+
 > **An empty rule matches nothing, not every point.** The dialog says so:
 > *"No criteria set — this group contains 0 points."* Treating "no filter" as "match everything" is
 > how a whole drawing ends up in a surface by accident.
@@ -84,6 +89,11 @@ A surface is a **TIN** — a triangulation of the points in the groups you choos
 **At least three points are required.** With fewer, the dialog says
 `N point(s) selected — need at least 3.` and Create is unavailable.
 
+![Surfaces panel](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/09-surfaces.png)
+
+*A surface built from the `Existing Ground` group — 500 points, 982 triangles, elevation 103.52 to
+136.62 — with the TIN drawn behind it.*
+
 ### The surface list
 
 | Element | Meaning |
@@ -109,17 +119,23 @@ command log.
 
 ### Displaying a surface
 
-Surface triangle edges are drawn in the viewport. How the viewport shades them is set by the
-**Visual style** dropdown on the View ribbon, or `VISUALSTYLE` / `VS`:
+A surface is drawn as its **triangle edges** — a wireframe mesh over the points.
 
-| Style | Effect |
-|---|---|
-| `2D` | Every edge visible, no depth testing — the classic view |
-| `HIDDEN` | Near geometry hides far geometry |
-| `SHADED` | Filled surfaces lit from the camera |
+> **Visual style does not shade a TIN.** Setting **Visual style** to `SHADED` has **no effect on
+> surfaces**: they render as triangle edges in all three styles. `SHADED` fills *imported meshes*
+> (`IMPORTMODEL`) and *hatches*, not TIN surfaces. Lit surfaces are a planned feature, not a
+> current one — see [[Known Limitations]].
 
-Orbit with `ORBIT` (`3DO`) to look at a surface in three dimensions. See
-[[Views and Navigation]].
+To read a surface in three dimensions, **orbit it**. Type `ORBIT` (`3DO`) and drag: the elevation
+differences become obvious as the mesh tilts, which is the check that catches a bad shot or a spike
+in the triangulation. `SURFELEV` gives you the numbers.
+
+![Orbited TIN surface](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/11-surface-3d.png)
+
+*The same surface after `ORBIT`. The ViewCube (top right) shows the view is no longer plan. This is
+a wireframe of triangle edges — no visual style fills it.*
+
+See [[Views and Navigation]].
 
 ---
 
@@ -153,7 +169,8 @@ With no surfaces in the drawing the command refuses to start:
 3. **Survey → Surfaces → New from group…** Name it `Existing Ground`.
 4. Tick the `EG` group and press **Create**. The panel reports the point and triangle counts and
    the elevation range.
-5. Set **Visual style** to `SHADED` and press `ORBIT` to check it.
+5. Type `ORBIT` and drag to tilt the view — a 3/4 angle exposes spikes and bad shots that a plan
+   view hides.
 6. Use `SURFELEV` to spot-check elevations against known shots.
 
 Later, after importing a second day of shots coded `EG`:

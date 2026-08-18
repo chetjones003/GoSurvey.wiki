@@ -135,7 +135,7 @@ Press `F2` for the full console and scroll back — most of the answers below ar
 |---|---|---|
 | The drawing looks stale | GPU cache | `REGEN` / `RE` |
 | Zoom extents shows a huge empty area | An entity at a wild coordinate | The DXF import log prints both the full and the outlier-excluded bounding box — find and delete it |
-| A surface is a mess of triangle edges | The visual style is 2D Wireframe | Set **Visual style** to **Shaded** |
+| A surface is a mess of triangle edges | Surfaces are drawn as triangle edges in every visual style; `SHADED` does not fill them | Expected. `ORBIT` to read the shape, `SURFELEV` for numbers |
 | Diagonal lines look jagged | Line smoothing is off | **Settings → System → Smooth line display** |
 | Panels are in the wrong place | Layout drift | **View → Reset layout** |
 | The command bar is gone | Hidden | `Ctrl+9`, or **View → Command line** |

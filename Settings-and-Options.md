@@ -8,6 +8,8 @@ executable and confirms `Settings applied (gosurvey-user.json).`; a failure says
 
 The top of the dialog reports the **Current profile** (`<<GoSurvey>>`) and the **Current drawing**.
 
+![Options dialog](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/12-options.png)
+
 > **Drawing units** are a separate dialog — `UNITS` / `UN` / `DDUNITS`. See the end of this page.
 
 ---
@@ -196,7 +198,13 @@ The object-snap and survey-point display settings.
 
 > *Cursor snaps to drawing geometry when OSNAP is on (status bar or F3).*
 
-**Enable object snap**, then the eight snap types:
+| Setting | Default | What it controls |
+|---|---|---|
+| **Enable object snap** | On | Same switch as `F3` and the status-bar **OSNAP** button |
+| **Aperture (screen px)** | 14.0 | How near the cursor must be, in screen pixels, for a snap to be offered |
+| **Snap indicator half-size (px)** | 15.0 | Size of the snap glyph drawn at the candidate point |
+
+Then the eight snap types:
 
 Endpoint · Midpoint · Center (circle / ellipse center) · Perpendicular (when a reference point
 applies) · Survey point · Geometric center (closed polyline) · Intersection (objects that actually

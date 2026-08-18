@@ -20,6 +20,7 @@ Current as of **version 0.5.3**.
 | **Insert Field…** (`Ctrl+F`) | MTEXT editor | *"Fields are not supported yet"* |
 | **Background Mask…** | MTEXT editor | *"Background masking is not supported yet"* |
 | **Paragraph…**, Paragraph Alignment, Bullets and Lists, Columns, Combine Paragraphs | MTEXT editor | *"Paragraph and column properties are not stored yet"* |
+| **Visual style `SHADED`** on a **TIN surface** | View ribbon / `VS SHADED` | The value is accepted and reported, but surfaces are drawn as **triangle edges in all three styles** — verified by capturing a TIN at `2D`, `HIDDEN`, and `SHADED` and finding the three frames pixel-identical. `SHADED` fills only **imported meshes** (`IMPORTMODEL`) and **hatches**. Lit surfaces are a planned feature |
 | **Xref display** fade | Settings → Display | *"Reserved: fade is a placeholder; no fade pass is applied yet"* |
 | **Segments in a polyline curve** | Settings → Display | *"Hint for spline-fit polylines (not currently consumed; reserved)"* |
 | **Rendered object smoothness**, **Contour lines per surface** | Settings → Display | *"Reserved for 3D pipeline"* |

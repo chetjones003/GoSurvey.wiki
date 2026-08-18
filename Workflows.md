@@ -166,7 +166,8 @@ failed.
 4. Tick the `EG` group. Confirm the point count is at least 3. Press **Create**.
 5. Read the reported point count, triangle count, and elevation range. An elevation range that is
    obviously wrong means a bad shot is in the group.
-6. Set **Visual style** to `SHADED` on the View ribbon and type `ORBIT` to inspect it.
+6. Type `ORBIT` and drag to tilt the view. Elevation problems are obvious from a 3/4 angle and
+   invisible in plan. (Visual style does not shade a TIN — see [[Known Limitations]].)
 7. Type `SE` (SURFELEV) and spot-check elevations against known shots.
 
 **Later, after importing more shots coded `EG`:**

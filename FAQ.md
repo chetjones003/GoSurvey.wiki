@@ -139,7 +139,7 @@ imported later. See [[Point Groups and Surfaces]].
 
 ### Can I see elevations?
 
-Yes. Set **Visual style** to `SHADED` and run `ORBIT` (`3DO`). `SURFELEV` (`SE`) reads elevations and
+Yes. Run `ORBIT` (`3DO`) and drag to tilt the view. `SURFELEV` (`SE`) reads elevations and
 grades off a surface. `ELEV` sets the elevation new geometry is drawn at, shown on the status bar as
 `UCS: Elev …`.
 

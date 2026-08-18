@@ -22,6 +22,11 @@ The dropdown lists every layer present in the drawing.
 > *Layers group objects for display and DXF. New geometry uses the current layer from the ribbon
 > (top right). Layer 0 cannot be renamed or deleted.*
 
+![Layer Manager](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/03-layer-manager.png)
+
+*The Layer Manager. **VP Freeze** and **VP Color** are greyed out here because this is model
+space — they act on the current viewport in a paper layout.*
+
 ### Creating a layer
 
 Type a name in **New layer name** and press **Add layer**. The log confirms `Layer added: <name>`,
