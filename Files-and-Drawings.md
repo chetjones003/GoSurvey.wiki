@@ -103,12 +103,15 @@ and page setups, save it as a `.gs`, and point the startup template at it.
 
 | Path | Contents |
 |---|---|
-| `%ProgramFiles%\GoSurvey` | The installed program |
-| Beside the executable | `gosurvey-user.json` — user preferences (display precision, angle format, startup template, update settings) |
+| `%LOCALAPPDATA%\Programs\GoSurvey` | The installed program (since 0.7.5) |
+| `%APPDATA%\GoSurvey` | `gosurvey-user.json` and `history.log` — user preferences and the undo history log |
 | Beside the executable — `resources/` | `default-template.gs`, `fonts/`, `hatches/`, `icons/`, `layouts/`, `linetypes/` |
-| `%APPDATA%\GoSurvey` | `history.log` — the undo history log |
 
 Resources are resolved **relative to the executable**.
+
+The 0.7.5 update moves an older Program Files installation to the per-user path above. Windows
+asks once for permission to remove the protected old copy. Your settings and user data stay in
+place; future updates do not need administrator approval.
 
 ---
 
@@ -142,6 +145,11 @@ The dialog reports the current version, and any version you have chosen to skip.
 Choosing **Update Now** downloads the installer, verifies it against a SHA-256 published with the
 release, prompts you to save open drawings, then installs and reopens GoSurvey. The installer is
 not code-signed yet, so Windows will ask for permission.
+
+Since 0.7.5, GoSurvey installs under `%LOCALAPPDATA%\Programs\GoSurvey`. The first update from a
+Program Files installation explains this move before the release notes and asks once for Windows
+permission to remove the protected old copy. Settings and user data stay in place, and later
+updates do not need administrator approval.
 
 Betas are published more often and are less tested than stable releases. They are real working
 builds — they are also where problems get found.
