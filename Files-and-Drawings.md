@@ -109,9 +109,11 @@ and page setups, save it as a `.gs`, and point the startup template at it.
 
 Resources are resolved **relative to the executable**.
 
-The 0.7.5 update moves an older Program Files installation to the per-user path above. Windows
-asks once for permission to remove the protected old copy. Your settings and user data stay in
-place; future updates do not need administrator approval.
+The update moves an older Program Files installation to the per-user path above. Windows asks once
+for permission to remove the protected old copy. The migration also removes its shared Start Menu
+shortcut, so the per-user copy is the one GoSurvey launch. Your settings and user data stay in
+place; future updates do not need administrator approval. The install command skips downloading
+and reinstalling when the same or a newer per-user version is already installed.
 
 ---
 
@@ -148,8 +150,8 @@ not code-signed yet, so Windows will ask for permission.
 
 Since 0.7.5, GoSurvey installs under `%LOCALAPPDATA%\Programs\GoSurvey`. The first update from a
 Program Files installation explains this move before the release notes and asks once for Windows
-permission to remove the protected old copy. Settings and user data stay in place, and later
-updates do not need administrator approval.
+permission to remove the protected old copy. The migration removes the old shared Start Menu
+shortcut. Settings and user data stay in place, and later updates do not need administrator approval.
 
 Betas are published more often and are less tested than stable releases. They are real working
 builds — they are also where problems get found.

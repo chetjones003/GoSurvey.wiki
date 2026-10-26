@@ -10,7 +10,7 @@ Press `F2` for the full console and scroll back — most of the answers below ar
 | Problem | Cause | Solution |
 |---|---|---|
 | *"Windows protected your PC"* on the installer | The installer is not code-signed yet | **More info → Run anyway**, if you trust the release |
-| Update from Program Files asks for Windows approval | Since 0.7.5, GoSurvey moves to `%LOCALAPPDATA%\Programs\GoSurvey` | Approve once to remove the protected old copy. Settings and user data stay in place; later updates do not need administrator approval |
+| Update from Program Files asks for Windows approval | GoSurvey is moving to `%LOCALAPPDATA%\Programs\GoSurvey` | Approve once to remove the protected old copy. The migration removes its old shared Start Menu shortcut. Settings and user data stay in place; later updates do not need administrator approval |
 | The program will not start — missing DLL | The installation may be incomplete | Reinstall using the latest GoSurvey installer. It installs the Visual C++ runtime automatically. If an IT policy blocked that step, install the [Visual C++ Redistributable for x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) manually |
 | Startup hangs on *"Checking for updates"* | Slow or blocked network | Press **Continue without checking**. Turn the check off in **Settings → System** |
 | Graphics glitches, or the window is black | Driver or GPU incompatibility | **Settings → System** — turn off **Hardware Acceleration**, or tick **Prefer the integrated GPU** |

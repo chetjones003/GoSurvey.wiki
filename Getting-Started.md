@@ -27,10 +27,12 @@ Drawings are saved as `.gs`. Exchange with other CAD is through **DXF** (built i
 4. **SmartScreen** — the installer is not code-signed yet, so Windows may show *"Windows protected
    your PC"*. Choose **More info → Run anyway** if you trust the release.
 
-If you already have GoSurvey in Program Files, the 0.7.5 update explains the move before you
-choose **Update Now**. Windows asks once for permission to remove the protected old copy. Your
-settings and user data stay in place. Later updates use the per-user installation and do not need
-administrator approval.
+If you already have GoSurvey in Program Files, the update explains the move before you choose
+**Update Now**. Windows asks once for permission to remove the protected old copy. The migration
+removes the old shared Start Menu shortcut, keeps your settings and user data, and leaves the
+per-user installation as the one GoSurvey launch. Later updates do not need administrator approval.
+Running the install command when the same or a newer per-user version is already installed skips the
+download and reinstall.
 
 **If the program will not start with a missing-DLL error**, install the
 [Visual C++ Redistributable for x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
@@ -46,7 +48,9 @@ Nothing downloads or installs on its own. When an update exists you choose **Upd
 it against a SHA-256 published with the release, prompts you to save open drawings, then installs
 and reopens GoSurvey. Since 0.7.5, installs and updates use
 `%LOCALAPPDATA%\Programs\GoSurvey`; the first update from Program Files asks once for permission
-to remove that older copy and preserves your settings and user data.
+to remove that older copy, removes its shared Start Menu shortcut, and preserves your settings and
+user data. The install command skips download and reinstall when that user already has the same or
+a newer version.
 
 Both update settings live in **View → Settings… → System**:
 
