@@ -11,10 +11,11 @@ Press `F2` for the full console and scroll back — most of the answers below ar
 |---|---|---|
 | *"Windows protected your PC"* on the installer | The installer is not code-signed yet | **More info → Run anyway**, if you trust the release |
 | Update from Program Files asks for Windows approval | Since 0.7.5, GoSurvey moves to `%LOCALAPPDATA%\Programs\GoSurvey` | Approve once to remove the protected old copy. Settings and user data stay in place; later updates do not need administrator approval |
-| The program will not start — missing DLL | The Visual C++ runtime is not installed | Install the [Visual C++ Redistributable for x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) |
+| The program will not start — missing DLL | The installation may be incomplete | Reinstall using the latest GoSurvey installer. It installs the Visual C++ runtime automatically. If an IT policy blocked that step, install the [Visual C++ Redistributable for x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) manually |
 | Startup hangs on *"Checking for updates"* | Slow or blocked network | Press **Continue without checking**. Turn the check off in **Settings → System** |
 | Graphics glitches, or the window is black | Driver or GPU incompatibility | **Settings → System** — turn off **Hardware Acceleration**, or tick **Prefer the integrated GPU** |
 | The bundled template was not found | `resources/` is missing beside the executable | Reinstall. Resources resolve relative to the executable |
+| GoSurvey stopped unexpectedly | An application error occurred | If GoSurvey shows a failure report, choose **Send This Report** to open a prefilled GitHub issue. Review the text before submitting it. |
 
 ---
 
@@ -25,7 +26,7 @@ Press `F2` for the full console and scroll back — most of the answers below ar
 | Opening a drawing did not replace the current one | **Open** always uses a new tab, by design | Close the tab you no longer want |
 | Work was lost after a crash | There is **no autosave and no recovery** | `Ctrl+S` often |
 | A `.gs` will not open | Truncated or hand-edited into invalid JSON | The log names the parse error. A `.gs` is plain JSON — a text editor will show you where |
-| Preferences do not persist | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — the folder beside the executable must be writable |
+| Preferences do not persist | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — `%APPDATA%\GoSurvey` must be writable |
 | New drawings do not have my layers | No startup template | **Settings → Files → Startup template (.gs)** |
 
 ---

@@ -83,14 +83,14 @@ not automatically listed in the New Drawing chooser.
 
 > *Search paths, file locations, and startup template. GoSurvey loads a workspace .gs at startup;
 > an empty Custom path uses the bundled `resources/default-template.gs` next to the executable.
-> Preferences are saved in `gosurvey-user.json` beside the executable.*
+> Preferences are saved in `%APPDATA%\GoSurvey\gosurvey-user.json`.*
 
 | Control | What it does |
 |---|---|
 | **Startup template (.gs)** — Custom .gs path | Point at your own template |
 | **Browse** | File dialog (Windows only in this build) |
 | **Clear path (use bundled)** | Fall back to `resources/default-template.gs` |
-| **Save startup preferences** | Writes `gosurvey-user.json` |
+| **Save startup preferences** | Writes `%APPDATA%\GoSurvey\gosurvey-user.json` |
 
 The dialog reports where the bundled template resolved to, or says it could not be found.
 
@@ -172,7 +172,7 @@ arrangement.
 | Work was lost after a crash | There is no autosave or recovery | Save often; `Ctrl+S` is cheap |
 | A `.gs` will not open | It may be truncated or hand-edited into invalid JSON | Check the log for the parse error; `.gs` is plain JSON, so a text editor can show you where |
 | New drawings do not have my layers | No startup template is configured | Settings → Files → **Startup template (.gs)** |
-| Preferences do not stick | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — the folder beside the executable needs to be writable |
+| Preferences do not stick | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — `%APPDATA%\GoSurvey` needs to be writable |
 | An update prompt appeared mid-work | The startup check found a newer version | **Remind Me Later**, or turn the check off in Settings → System |
 
 ---
