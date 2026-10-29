@@ -2,24 +2,24 @@
 
 ---
 
-## The `.gs` drawing file
+## The `.dwg` drawing file
 
-GoSurvey's native format. A `.gs` file is a **single UTF-8 text file containing one JSON object** —
-no binary wrapper, no compression, no encryption. Saved files are pretty-printed.
+A GoSurvey drawing is a standard **AutoCAD `.dwg`** file. GoSurvey opens and saves drawings in that
+format, so the geometry and layers are readable by other CAD programs.
 
-One `.gs` file holds a complete workspace:
+GoSurvey also keeps its own data inside the same `.dwg` file, in a GoSurvey section, including:
 
-- CAD geometry — lines, polylines, circles, arcs, ellipses, hatches, meshes
-- Annotations — text, MTEXT, dimensions
-- The layer table with colours, linetypes, lineweights, and transparency
 - The **survey point database**, including raw descriptions and label styles
 - **Point groups** and **surfaces**
 - **Paper layouts**, their page setups, and their viewports
 - Text styles, plot scale, and insertion units
 - PDF underlay references
 
-Because it is plain JSON, a `.gs` file is diffable and greppable, which is useful when something
-goes wrong.
+A `.dwg` file without that section (for example, one saved by another program) still opens; GoSurvey
+brings in its CAD geometry and layers, but not the survey data.
+
+GoSurvey no longer opens **`.gs`** files as drawings. The `.gs` format was retired; drawings are
+`.dwg`.
 
 ---
 
@@ -81,21 +81,21 @@ not automatically listed in the New Drawing chooser.
 
 **Settings → Files:**
 
-> *Search paths, file locations, and startup template. GoSurvey loads a workspace .gs at startup;
-> an empty Custom path uses the bundled `resources/default-template.gs` next to the executable.
+> *Search paths, file locations, and startup template. GoSurvey loads a workspace .gst at startup;
+> an empty Custom path uses the bundled `resources/default-template.gst` next to the executable.
 > Preferences are saved in `%APPDATA%\GoSurvey\gosurvey-user.json`.*
 
 | Control | What it does |
 |---|---|
-| **Startup template (.gs)** — Custom .gs path | Point at your own template |
+| **Startup template (.gst)** — Custom .gst path | Point at your own template |
 | **Browse** | File dialog (Windows only in this build) |
-| **Clear path (use bundled)** | Fall back to `resources/default-template.gs` |
+| **Clear path (use bundled)** | Fall back to `resources/default-template.gst` |
 | **Save startup preferences** | Writes `%APPDATA%\GoSurvey\gosurvey-user.json` |
 
 The dialog reports where the bundled template resolved to, or says it could not be found.
 
 **To make your own template:** set up a drawing with your standard layers, text styles, layouts,
-and page setups, save it as a `.gs`, and point the startup template at it.
+and page setups, save it as a `.gst`, and point the startup template at it.
 
 ---
 
@@ -105,7 +105,7 @@ and page setups, save it as a `.gs`, and point the startup template at it.
 |---|---|
 | `%LOCALAPPDATA%\Programs\GoSurvey` | The installed program (since 0.7.5) |
 | `%APPDATA%\GoSurvey` | `gosurvey-user.json` and `history.log` — user preferences and the undo history log |
-| Beside the executable — `resources/` | `default-template.gs`, `fonts/`, `hatches/`, `icons/`, `layouts/`, `linetypes/` |
+| Beside the executable — `resources/` | `default-template.gst`, `fonts/`, `hatches/`, `icons/`, `layouts/`, `linetypes/` |
 
 Resources are resolved **relative to the executable**.
 
@@ -172,8 +172,8 @@ arrangement.
 |---|---|---|
 | Opening a drawing did not replace the current one | Open always uses a new tab, by design | Close the tab you no longer want |
 | Work was lost after a crash | There is no autosave or recovery | Save often; `Ctrl+S` is cheap |
-| A `.gs` will not open | It may be truncated or hand-edited into invalid JSON | Check the log for the parse error; `.gs` is plain JSON, so a text editor can show you where |
-| New drawings do not have my layers | No startup template is configured | Settings → Files → **Startup template (.gs)** |
+| A `.dwg` opens without my survey points | GoSurvey imports only the CAD geometry and layers from a `.dwg` that has no GoSurvey data section | Bring the survey points back in from a CSV or DXF |
+| New drawings do not have my layers | No startup template is configured | Settings → Files → **Startup template (.gst)** |
 | Preferences do not stick | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — `%APPDATA%\GoSurvey` needs to be writable |
 | An update prompt appeared mid-work | The startup check found a newer version | **Remind Me Later**, or turn the check off in Settings → System |
 

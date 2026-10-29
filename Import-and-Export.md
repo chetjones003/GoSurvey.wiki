@@ -2,7 +2,7 @@
 
 | Format | Import | Export | Where |
 |---|---|---|---|
-| **`.gs`** — GoSurvey drawing | ✔ | ✔ | File → Open / Save |
+| **`.dwg`** — GoSurvey drawing | ✔ | ✔ | File → Open / Save |
 | **DXF** (ASCII) | ✔ | ✔ | File → Import DXF… / Export DXF… |
 | **DWG** | ✔ *(converter)* | ✔ *(converter)* | File → Import DWG… / Export DWG… |
 | **CSV** — survey points | ✔ | ✔ | `IMPORTPOINTS` / `EXPORTPOINTS` |

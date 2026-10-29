@@ -25,9 +25,9 @@ Press `F2` for the full console and scroll back — most of the answers below ar
 |---|---|---|
 | Opening a drawing did not replace the current one | **Open** always uses a new tab, by design | Close the tab you no longer want |
 | Work was lost after a crash | There is **no autosave and no recovery** | `Ctrl+S` often |
-| A `.gs` will not open | Truncated or hand-edited into invalid JSON | The log names the parse error. A `.gs` is plain JSON — a text editor will show you where |
+| A `.dwg` opens without my survey points | GoSurvey imports only the CAD geometry and layers from a `.dwg` that has no GoSurvey data section | Bring the survey points back in from a CSV or DXF |
 | Preferences do not persist | `gosurvey-user.json` could not be written | *"Error: failed to write gosurvey-user.json (check directory permissions)"* — `%APPDATA%\GoSurvey` must be writable |
-| New drawings do not have my layers | No startup template | **Settings → Files → Startup template (.gs)** |
+| New drawings do not have my layers | No startup template | **Settings → Files → Startup template (.gst)** |
 
 ---
 

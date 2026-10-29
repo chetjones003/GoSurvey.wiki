@@ -183,7 +183,7 @@ network requests at all.
 
 ### Where are my settings stored?
 
-`%APPDATA%\GoSurvey\gosurvey-user.json`. Plot scale and insertion units are stored in the `.gs`
+`%APPDATA%\GoSurvey\gosurvey-user.json`. Plot scale and insertion units are stored in the `.dwg`
 drawing instead. The undo history log is at `%APPDATA%\GoSurvey\history.log`.
 
 ### The program says something I do not understand. Where do I look?

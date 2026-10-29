@@ -13,7 +13,7 @@ program does not:
 - **coordinate transformation** — ALIGN fits a 2D Helmert transformation from control pairs, so a
   local-coordinate drawing can be moved onto state-plane.
 
-Drawings are saved as `.gs`. Exchange with other CAD is through **DXF** (built in) and **DWG**
+Drawings are saved as `.dwg`. Exchange with other CAD is through **DXF** (built in) and **DWG**
 (through an external converter). Survey points move through **CSV** in PNEZD/PENZD order.
 
 ---
