@@ -236,7 +236,8 @@ Existing text is not resized. See [[Plotting]].
 ## LEADER (`LE`) / MLEADER (`ML`)
 
 Draws a leader from clicked or typed points, then annotation (`Mtext` or `None`). Tolerance, Copy,
-and Block annotation are not supported. Works in model space and on a paper layout.
+and Block annotation are not supported. Works in model space and on a paper layout. On a sheet the
+Mtext box is sized in paper inches; in model space it is sized in drawing units from the plot scale.
 
 ---
 
