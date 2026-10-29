@@ -22,6 +22,10 @@ for a compact list inside the program.
 | `ARC` | — | Draw a three-point arc | [[Drawing Tools]] |
 | `ELLIPSE` | `EL` | Draw an ellipse | [[Drawing Tools]] |
 | `HATCH` | `H`, `BHATCH` | Fill a closed area by picking an internal point | [[Drawing Tools]] |
+| `SPLINE` | `SPL` | Draw a NURBS spline (Fit or CV); works on a paper layout | [[Drawing Tools]] |
+| `POINT` | — | Place CAD point markers (`PDMODE` / `PDSIZE`). Not a survey point | [[Drawing Tools]] |
+| `PDMODE` | — | CAD point display mode | [[Drawing Tools]] |
+| `PDSIZE` | — | CAD point display size | [[Drawing Tools]] |
 
 ### Annotation
 
@@ -33,6 +37,8 @@ for a compact list inside the program.
 | `DIMLINEAR` | `DLI` | Linear (horizontal or vertical) dimension | [[Annotation]] |
 | `DIMANGULAR` | `DAN` | Angular dimension | [[Annotation]] |
 | `STYLE` | `ST`, `DDSTYLE` | Text style manager: create and edit named text styles | [[Annotation]] |
+| `LEADER` | `LE` | Draw a leader (Mtext or None). Tolerance, Copy, and Block are not supported | [[Annotation]] |
+| `MLEADER` | `ML` | Draw a multileader | [[Annotation]] |
 
 ### Modify
 
@@ -50,6 +56,9 @@ for a compact list inside the program.
 | `ALIGN` | `AL` | Fit and apply a coordinate transformation | [[Coordinate Alignment]] |
 | `PASTE` | — | Paste from the clipboard at the cursor | [[Modify Tools]] |
 | `PASTEORIG` | `PO` | Paste at the original coordinates | [[Modify Tools]] |
+| `PEDIT` | `PE` | Edit a polyline (Close, Open, Join, Reverse, Fit, Spline, Decurve) | [[Modify Tools]] |
+| `MEASURE` | `ME` | Place CAD points at a measured interval along an object | [[Modify Tools]] |
+| `DIVIDE` | `DIV` | Place CAD points that divide an object into equal segments | [[Modify Tools]] |
 
 ### Selection and visibility
 
@@ -91,6 +100,9 @@ for a compact list inside the program.
 | `INVERSE` | `INV` | Inverse between two points | [[Inquiry Commands]] |
 | `SURFELEV` | `SE` | Surface elevation at a point; grade between two | [[Inquiry Commands]] |
 | `ID` | — | Identify point coordinates | [[Inquiry Commands]] |
+| `DIST` | `DI` | 3D distance between two points | [[Inquiry Commands]] |
+| `AREA` | `AA` | Area and perimeter of typed points or a closed object | [[Inquiry Commands]] |
+| `LIST` | `LI` | List type, layer, space and geometry of selected objects | [[Inquiry Commands]] |
 | `ALIGN` | `AL` | Coordinate transformation from control pairs | [[Coordinate Alignment]] |
 
 ### Paper space and plotting
@@ -135,6 +147,7 @@ for a compact list inside the program.
 |---|---|
 | `ALIGN` | `AL` |
 | `ARC` | — |
+| `AREA` | `AA` |
 | `BENCH` | — |
 | `CIRCLE` | `C` |
 | `COPY` | `CP` |
@@ -143,6 +156,8 @@ for a compact list inside the program.
 | `DIMALIGNED` | `DAL` |
 | `DIMANGULAR` | `DAN` |
 | `DIMLINEAR` | `DLI` |
+| `DIST` | `DI` |
+| `DIVIDE` | `DIV` |
 | `ELEV` | `UCS` |
 | `ELLIPSE` | `EL` |
 | `EXPORTPOINTS` | `EXPPTS` |
@@ -156,7 +171,11 @@ for a compact list inside the program.
 | `ISOLATEOBJECTS` | `ISOLATE` |
 | `JOIN` | `J` |
 | `LAYER` | `LA` |
+| `LEADER` | `LE` |
 | `LINE` | `L` |
+| `LIST` | `LI` |
+| `MEASURE` | `ME` |
+| `MLEADER` | `ML` |
 | `MOVE` | `M` |
 | `MSPACE` | `MS` |
 | `MTEXT` | `MT` |
@@ -168,7 +187,11 @@ for a compact list inside the program.
 | `PASTE` | — |
 | `PASTEORIG` | `PO` |
 | `PDFATTACH` | `PA` |
+| `PDMODE` | — |
+| `PDSIZE` | — |
+| `PEDIT` | `PE` |
 | `PLOTSCALE` | `PSCALE` |
+| `POINT` | — |
 | `POLYLINE` | `PL` |
 | `PSPACE` | `PS` |
 | `QUICKSELECT` | `QS` |
@@ -177,6 +200,7 @@ for a compact list inside the program.
 | `ROTATE` | `RO` |
 | `SCALE` | `SC` |
 | `SELECT` | — |
+| `SPLINE` | `SPL` |
 | `STYLE` | `ST`, `DDSTYLE` |
 | `SURFELEV` | `SE` |
 | `TEXT` | — |
@@ -204,6 +228,8 @@ Most commands prompt step by step. These also accept everything on a single line
 | `ELEV W` / `UCS W` | Returns to the world XY plane |
 | `VS SHADED` | Sets the visual style (`2D`, `HIDDEN`, `SHADED`) |
 | `PSCALE 50` | Sets the plot scale to 1 plotted inch = 50 model units |
+| `PDMODE 3` | Sets CAD point markers to an X |
+| `PDSIZE 0` | Sets CAD point size to 5% of the view height |
 | `IMPORTMODEL "C:\path\model.glb" 0.0833 100 200 0` | Path, unit scale, then insertion X Y Z |
 | `BENCH 250000 900` | Segment count and frame count |
 

@@ -264,8 +264,24 @@ See [[PDF Underlays]].
 
 ---
 
+## SPLINE (`SPL`)
+
+Draws a NURBS curve through clicked or typed points (Fit) or through control vertices (`CV`). Type
+`Close` or `End` to finish. Works in model space and on a paper layout.
+
+## POINT
+
+Places CAD point markers. `PDMODE` (0 dot, 1 none, 2 plus, 3 X, 4 tick; add 32 for a circle, 64 for
+a square) and `PDSIZE` (0 = 5% of the view, negative = percent of view, positive = drawing units)
+control how every CAD point in the drawing is drawn. This is not a survey point — use
+`CREATEPOINTS` for numbered survey points.
+
+## LEADER (`LE`) / MLEADER (`ML`)
+
+Draws a leader from clicked or typed points, then annotation (`Mtext` or `None`). Tolerance, Copy,
+and Block annotation are not supported. Works in model space and on a paper layout.
+
 ## What is not here
 
-GoSurvey has no `SPLINE`, `POINT` (as a drawing command — use `CREATEPOINTS` for survey points),
-`BLOCK`/`INSERT`, `XLINE`, `RAY`, `DONUT`, `SOLID`, `REVCLOUD`, `WIPEOUT`, or `TABLE` command, and
-no `MIRROR` (the ribbon button exists but is disabled). See [[Known Limitations]].
+GoSurvey has no `XLINE`, `RAY`, `DONUT`, `SOLID`, `REVCLOUD`, `WIPEOUT`, or `MLINE` command.
+See [[Known Limitations]].

@@ -233,6 +233,13 @@ Existing text is not resized. See [[Plotting]].
 
 ---
 
+## LEADER (`LE`) / MLEADER (`ML`)
+
+Draws a leader from clicked or typed points, then annotation (`Mtext` or `None`). Tolerance, Copy,
+and Block annotation are not supported. Works in model space and on a paper layout.
+
+---
+
 ## Related
 
 [[Properties]] · [[Layers]] · [[Survey Points]] · [[Plotting]] · [[Drawing Tools]]

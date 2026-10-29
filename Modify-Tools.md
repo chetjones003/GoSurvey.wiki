@@ -288,6 +288,18 @@ Also available from the viewport right-click menu under **Isolate Objects**.
 
 ---
 
+## PEDIT (`PE`)
+
+Edits a polyline. A picked line or arc is converted first. Options: Close, Open, Join, Reverse,
+Edit vertex, Fit, Spline, Decurve. Width and linetype generation are not supported. Works in model
+space and on a paper layout.
+
+## MEASURE (`ME`) / DIVIDE (`DIV`)
+
+`MEASURE` places CAD `POINT` entities at a typed interval along a picked line, polyline, or circle.
+`DIVIDE` places CAD `POINT` entities that split the same kinds of object into N equal segments.
+Both work in model space and on a paper layout.
+
 ## ALIGN (`AL`)
 
 Transforms objects onto a real-world coordinate system from control-point pairs. It is a survey

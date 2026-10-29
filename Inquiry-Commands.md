@@ -143,10 +143,22 @@ Press **Esc** after the first pick to stop with just the elevation.
 | Transformation parameters and point errors | [[Coordinate Alignment]] |
 | A CSV of every point | `EXPORTPOINTS` — see [[Survey Points]] |
 
-There is no `AREA`, `DIST`, `LIST`, or `MASSPROP` command. The only area GoSurvey reports is a
-**circle's**, shown under *Derived* in the Properties panel along with its diameter and
-circumference. A parcel area has to be computed outside the program — export the boundary or the
-points and compute there.
+## AREA (`AA`)
+
+Reports area and perimeter from typed corner points, or from a picked closed polyline or circle.
+Add and Subtract keep a running total. Read-only — no undo entry. Works in model space and on a
+paper layout.
+
+## LIST (`LI`)
+
+Prints type, layer, space, and geometry of the selection, or of objects picked after the command
+starts. Read-only — no undo entry. Works in model space and on a paper layout.
+
+## DIST (`DI`)
+
+Reports delta X/Y/Z and the 3D (slope) distance between two points.
+
+There is no `MASSPROP` command.
 
 ---
 
