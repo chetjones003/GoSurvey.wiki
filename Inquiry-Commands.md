@@ -143,22 +143,11 @@ Press **Esc** after the first pick to stop with just the elevation.
 | Transformation parameters and point errors | [[Coordinate Alignment]] |
 | A CSV of every point | `EXPORTPOINTS` — see [[Survey Points]] |
 
-## AREA (`AA`)
-
-Reports area and perimeter from typed corner points, or from a picked closed polyline or circle.
-Add and Subtract keep a running total. Read-only — no undo entry. Works in model space and on a
-paper layout.
-
-## LIST (`LI`)
-
-Prints type, layer, space, and geometry of the selection, or of objects picked after the command
-starts. Read-only — no undo entry. Works in model space and on a paper layout.
-
-## DIST (`DI`)
-
-Reports delta X/Y/Z and the 3D (slope) distance between two points.
-
-There is no `MASSPROP` command.
+`AREA` reports the area and perimeter of typed points or of a **closed** polyline or circle
+(`Object`). Open polylines are refused. `LIST` reports type, layer, space, and geometry (line
+endpoints, polyline vertex count and closed/open, spline fit/control counts, leader path points).
+`DIST` reports 3D distance between two points. There is no `MASSPROP` command. A circle's area is
+also shown under *Derived* in the Properties panel.
 
 ---
 

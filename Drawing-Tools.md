@@ -264,22 +264,20 @@ See [[PDF Underlays]].
 
 ---
 
-## SPLINE (`SPL`)
+## SPLINE
 
-Draws a NURBS curve through clicked or typed points (Fit) or through control vertices (`CV`). Type
-`Close` or `End` to finish. Works in model space and on a paper layout.
+`SPLINE` draws a NURBS curve through clicked or typed points (Fit) or through control vertices
+(`CV`). It works in model space and on a paper layout.
 
 ## POINT
 
-Places CAD point markers. `PDMODE` (0 dot, 1 none, 2 plus, 3 X, 4 tick; add 32 for a circle, 64 for
-a square) and `PDSIZE` (0 = 5% of the view, negative = percent of view, positive = drawing units)
-control how every CAD point in the drawing is drawn. This is not a survey point — use
-`CREATEPOINTS` for numbered survey points.
+`POINT` places CAD point markers (not survey points). `PDMODE` and `PDSIZE` control how every CAD
+point in the drawing is drawn. Use `CREATEPOINTS` when you need a numbered survey point.
 
-## LEADER (`LE`) / MLEADER (`ML`)
+## LEADER
 
-Draws a leader from clicked or typed points, then annotation (`Mtext` or `None`). Tolerance, Copy,
-and Block annotation are not supported. Works in model space and on a paper layout.
+`LEADER` (and `MLEADER`) draws a leader with optional Mtext. Format chooses Straight or Spline path
+and Arrow or None at the tip. Tolerance, Copy, and Block annotation are not supported.
 
 ## What is not here
 
