@@ -33,6 +33,9 @@ for a compact list inside the program.
 |---|---|---|---|
 | `TEXT` | — | Place single-line text | [[Annotation]] |
 | `MTEXT` | `MT` | Place multiline text | [[Annotation]] |
+| `TABLE` | — | Insert an empty table: style, columns, rows, then the insertion point | [[Annotation]] |
+| `ADDPOINTTABLE` | — | Table of survey points in a point table style, chosen in a dialog | [[Annotation]] |
+| `DATAEXTRACTION` | — | Write the selected objects' type, layer, text and coordinates to an Excel or CSV file | [[Annotation]] |
 | `DIMALIGNED` | `DAL` | Aligned dimension | [[Annotation]] |
 | `DIMLINEAR` | `DLI` | Linear (horizontal or vertical) dimension | [[Annotation]] |
 | `DIMANGULAR` | `DAN` | Angular dimension | [[Annotation]] |
