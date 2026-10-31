@@ -254,8 +254,9 @@ and Block annotation are not supported. Works in model space and on a paper layo
 Mtext box is sized in paper inches; in model space it is sized in drawing units from the plot scale.
 
 Type `MSTY` (`MLEADERSTYLE`, `MLSTY`) to edit the active multileader's text height, arrow size, landing
-gap and annotative default. Named `MLEADERSTYLE` collection editing and DWG round-trip are not yet
-implemented.
+gap and annotative default. Named `MLEADERSTYLE` records and references on new multileaders round-trip
+through DWG. The editor currently edits the active style only; managing and editing the full named
+collection is not yet available.
 
 ---
 
