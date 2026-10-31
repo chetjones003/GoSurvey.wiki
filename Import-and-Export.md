@@ -114,6 +114,10 @@ Because DWG is written **through DXF**, export is lossy, and GoSurvey says so be
 > *GoSurvey writes DWG through DXF, so this export drops:*
 > - block definitions and inserts (geometry is written exploded)
 > - elevations, block attributes, multileaders and tables
+
+Tables are written as visible line and text geometry rather than AutoCAD-native `TABLE` objects. Native
+`TABLESTYLE`, named `MLEADERSTYLE` collections, and Civil 3D point/point-label style objects are not
+currently round-tripped.
 > - Civil 3D objects, proxies and anything else GoSurvey does not model
 
 If the target file already exists, the dialog escalates:

@@ -33,7 +33,7 @@ for a compact list inside the program.
 |---|---|---|---|
 | `TEXT` | — | Place single-line text | [[Annotation]] |
 | `MTEXT` | `MT` | Place multiline text | [[Annotation]] |
-| `TABLE` | — | Insert an empty table: style, columns, rows, then the insertion point | [[Annotation]] |
+| `TABLE` | — | Insert Table dialog and placement preview; typed prompts for scripts | [[Annotation]] |
 | `ADDPOINTTABLE` | — | Table of survey points in a point table style, chosen in a dialog | [[Annotation]] |
 | `DATAEXTRACTION` | — | Write the selected objects' type, layer, text and coordinates to an Excel or CSV file | [[Annotation]] |
 | `DIMALIGNED` | `DAL` | Aligned dimension | [[Annotation]] |
@@ -42,6 +42,7 @@ for a compact list inside the program.
 | `STYLE` | `ST`, `DDSTYLE` | Text style manager: create and edit named text styles | [[Annotation]] |
 | `LEADER` | `LE` | Draw a leader (Mtext or None). Tolerance, Copy, and Block are not supported | [[Annotation]] |
 | `MLEADER` | `ML` | Draw a multileader | [[Annotation]] |
+| `MSTY` | `MLEADERSTYLE`, `MLSTY` | Edit the active multileader style | [[Annotation]] |
 
 ### Modify
 

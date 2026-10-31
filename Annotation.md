@@ -179,7 +179,7 @@ DIMALIGNED — extension 1, extension 2, then offset (point away from measured l
 
 ### DIMLINEAR (`DLI`)
 
-**Ribbon:** Inquiry → Linear
+**Ribbon:** Annotate → Dimensions → Linear
 
 Measures the **horizontal or vertical** component between two points.
 
@@ -189,8 +189,16 @@ DIMLINEAR — ortho distance in X or Y between extension points; third pick sets
 
 1. **First extension point**
 2. **Second extension point**
-3. **Dimension line position** — moving the cursor chooses the orientation. Typing **`H`** locks it
-   horizontal and **`V`** locks it vertical; moving the cursor again unlocks.
+3. **Dimension line position** — a live dimension preview follows the cursor. Moving the cursor chooses
+   the orientation. Typing **`H`** locks it horizontal and **`V`** locks it vertical; moving the cursor
+   again unlocks.
+
+### Dimension styles
+
+Type `DIMSTY` to open the drawing's dimension style manager. Set a listed style current, create one,
+or modify supported properties. Named styles are saved with the drawing and mapped to DWG `DIMSTYLE`
+records. The editor does not yet cover every AutoCAD dimension-style property; verify unsupported
+properties in AutoCAD.
 
 ### DIMANGULAR (`DAN`)
 
@@ -245,15 +253,25 @@ Draws a leader from clicked or typed points, then annotation (`Mtext` or `None`)
 and Block annotation are not supported. Works in model space and on a paper layout. On a sheet the
 Mtext box is sized in paper inches; in model space it is sized in drawing units from the plot scale.
 
+Type `MSTY` (`MLEADERSTYLE`, `MLSTY`) to edit the active multileader's text height, arrow size, landing
+gap and annotative default. Named `MLEADERSTYLE` collection editing and DWG round-trip are not yet
+implemented.
+
 ---
 
 ## Tables
 
 **Ribbon:** Annotate → Tables. **Commands:** `TABLE`, `ADDPOINTTABLE`, `DATAEXTRACTION`.
 
-- `TABLE` inserts an empty table. **Double-click** a cell to type its text.
+- `TABLE` opens Insert Table to choose style, row/column counts, dimensions and cell-style defaults, then
+  previews the table before prompting for its insertion point. **Double-click** an in-app table cell to
+  type its text.
 - `ADDPOINTTABLE` makes a table of survey points, chosen in a dialog.
 - `DATAEXTRACTION` writes the selected objects to an Excel or CSV file.
+
+GoSurvey currently exports tables as visible line and text geometry; it does not write an AutoCAD-native
+`TABLE` entity or native `TABLESTYLE` records. Survey label settings persist in GoSurvey drawings, but
+Civil 3D native point and point-label style objects are not written to or read from DWG.
 
 ## Related
 
