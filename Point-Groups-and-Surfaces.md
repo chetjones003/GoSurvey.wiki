@@ -180,6 +180,26 @@ Later, after importing a second day of shots coded `EG`:
 
 ---
 
+## Grading groups and editing
+
+The **Grading** tools can target a surface, a horizontal distance with a signed grade, an absolute
+elevation, or an elevation relative to the baseline. Named criteria are saved in the drawing and
+can be saved, updated, deleted, and undone. Applying one creates a new grading result; later preset
+edits do not change results that already exist. If a preset refers to a surface that has been
+deleted, GoSurvey reports that the target is unavailable rather than substituting another surface.
+
+Use **Copy criteria to new baseline** to create an independent grading using an existing result's
+inputs. Group tools add or remove selected grading results, list group members, and add a closed
+feature line as an infill boundary. Deleting a grouped grading removes its contribution from the
+group as part of the same operation. Group surfaces still require explicit rebuilding after member
+geometry changes.
+
+`FLELEVEDIT` opens a table with station, elevation, length ahead, grade back, and grade ahead. It
+supports elevation and grade edits, raising or lowering elevations, and inserting or deleting
+elevation points. Each applied edit is one undo step.
+
+---
+
 ## Common problems
 
 | Problem | Cause | Solution |
