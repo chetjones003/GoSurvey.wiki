@@ -109,6 +109,45 @@ for a compact list inside the program.
 | `LIST` | `LI` | List type, layer, space and geometry of selected objects | [[Inquiry Commands]] |
 | `ALIGN` | `AL` | Coordinate transformation from control pairs | [[Coordinate Alignment]] |
 
+### Alignments
+
+| Command | Aliases | Description | Details |
+|---|---|---|---|
+| `ALIGNMENT` | `CREATEALIGNMENT` | Create an empty alignment: ALIGNMENT <name>[, <description>[, <station>[, <layer>[, <style>]]]] | [[Alignments]] |
+| `ALIGNMENTADD` | — | Add tangent, curve or spiral: ALIGNMENTADD <name>, TANGENT\ | TANGENTTO\ | CURVE\ | CURVELEN\ | SPIRAL, ... | [[Alignments]] |
+| `ALIGNMENTLIST` | — | Report alignments, stations and entities: ALIGNMENTLIST [<name>] | [[Alignments]] |
+| `ALIGNMENTDELETE` | — | Delete an alignment: ALIGNMENTDELETE <name> | [[Alignments]] |
+| `GETSTATIONOFFSET` | — | Station and offset of a point: GETSTATIONOFFSET <alignment>, <x>, <y> | [[Alignments]] |
+| `GETPOINTFROMSTATIONOFFSET` | — | Point at a station and offset: GETPOINTFROMSTATIONOFFSET <alignment>, <station>, <offset> | [[Alignments]] |
+| `CREATEALIGNMENTFROMOBJECTS` | — | Convert selected lines/arcs/polylines: CREATEALIGNMENTFROMOBJECTS <name>[, START=][, FILLET=][, REVERSE] | [[Alignments]] |
+| `ALIGNMENTEDIT` | — | Edit an alignment parameter: ALIGNMENTEDIT <name>, <entity#>, BEARING\ | LENGTH\ | RADIUS\ | STARTRADIUS\ | DELTA\ | DIRECTION\ | CONSTRAINT, <value> | [[Alignments]] |
+| `ALIGNMENTLOCK` | — | Lock a parameter: ALIGNMENTLOCK <name>, <entity#>, RADIUS\ | LENGTH\ | BEARING, ON\ | OFF | [[Alignments]] |
+| `ALIGNMENTINSERT` | — | Insert tangent, curve or spiral: ALIGNMENTINSERT <name>, <after#>, TANGENT\ | CURVE\ | SPIRAL, ... | [[Alignments]] |
+| `ALIGNMENTREMOVE` | — | Remove an entity: ALIGNMENTREMOVE <name>, <entity#> | [[Alignments]] |
+| `ALIGNMENTCONTINUITY` | — | Continuity check level: ALIGNMENTCONTINUITY <name>, C0\ | C1\ | C2 \ | LIST | [[Alignments]] |
+| `REVERSEALIGNMENT` | `REVERSEALIGNDIRECTION` | Reverse alignment direction and stationing: REVERSEALIGNMENT <name> | [[Alignments]] |
+| `ALIGNMENTSTATION` | — | Starting station and station equations: ALIGNMENTSTATION <name>, START\ | EQ, ... | [[Alignments]] |
+| `OFFSETALIGNMENT` | — | Create offset alignments: OFFSETALIGNMENT <parent>, <distance>[, <distance>...] (L12 left, R12 right) | [[Alignments]] |
+| `ALIGNMENTDETACH` | — | Make a linked offset independent: ALIGNMENTDETACH <name> | [[Alignments]] |
+| `ALIGNMENTINTERSECT` | — | Intersections: ALIGNMENTINTERSECT <a>, <b> \ | <a>, LINE, ... \ | <a>, CIRCLE, ... | [[Alignments]] |
+| `ALIGNMENTSTYLE` | — | Alignment display styles: ALIGNMENTSTYLE LIST\ | NEW\ | DELETE\ | ASSIGN\ | SHOW\ | HIDE\ | COLOR, ... | [[Alignments]] |
+| `EDITALIGNMENT` | — | Open the Alignment Layout table: EDITALIGNMENT [<name>] | [[Alignments]] |
+| `ALIGNMENTREPORT` | — | Report an alignment as text or CSV: ALIGNMENTREPORT [<name>][, TXT | CSV[, <path>]] | [[Alignments]] |
+| `ALIGNMENTSURFACE` | — | Ground elevation along an alignment from a surface: ALIGNMENTSURFACE <alignment>, <surface>, STATION=<sta>[, OFFSET=<off>] \ | INTERVAL=<n> | [[Alignments]] |
+| `ALIGNMENTLABEL` | — | Label an alignment's segments (needed for tables): ALIGNMENTLABEL <name>, SEGMENTS \ | CLEAR | [[Alignments]] |
+| `ALIGNMENTLABELSET` | — | Alignment label sets: ALIGNMENTLABELSET LIST\ | NEW\ | DELETE\ | ASSIGN\ | MAJORINTERVAL\ | MINORINTERVAL\ | SHOW\ | HIDE\ | STYLE, ... | [[Alignments]] |
+| `ALIGNMENTLABELSTYLE` | — | Alignment label styles (text style, height, colour): ALIGNMENTLABELSTYLE LIST\ | NEW\ | DELETE\ | SET, ... | [[Alignments]] |
+| `ALIGNMENTTABLE` | — | Insert a line, curve, segment or equation table: ALIGNMENTTABLE <name>, LINE\ | CURVE\ | SEGMENT\ | EQUATIONS[, STATIC\ | DYNAMIC][, <x>, <y>] | [[Alignments]] |
+| `FEATURELINEFROMALIGNMENT` | — | Feature line from an alignment: FEATURELINEFROMALIGNMENT <alignment>[, INTERVAL=<n>][, TOL=<n>][, SURFACE=<name> \ | Z=<value>] | [[Alignments]] |
+| `ALIGNMENTPROPS` | — | Alignment properties: ALIGNMENTPROPS <alignment>, NAME | DESCRIPTION | STYLE | LAYER | START, <value> | [[Alignments]] |
+| `ALIGNMENTINVERSE` | — | Distance along an alignment: ALIGNMENTINVERSE <alignment>, STA | PT, ... [, CHORD] | [[Alignments]] |
+| `ALIGNMENTBEARING` | — | Bearing at a station: ALIGNMENTBEARING <alignment>, <station> | [[Alignments]] |
+| `ALIGNMENTDISTANCE` | — | Distance along an alignment to a point: ALIGNMENTDISTANCE <alignment>, <x>, <y> | [[Alignments]] |
+| `ALIGNMENTCHECKSET` | — | Design check sets: ALIGNMENTCHECKSET NEW\ | DELETE\ | LIST\ | SET, ... | [[Alignments]] |
+| `ALIGNMENTCRITERIA` | — | Apply a check set to an alignment: ALIGNMENTCRITERIA <alignment>, <set>\ | NONE | [[Alignments]] |
+| `ALIGNMENTSPEED` | — | Design speed from a station: ALIGNMENTSPEED <alignment>, <station>, <speed>\ | CLEAR | [[Alignments]] |
+| `ALIGNMENTCHECK` | — | Check an alignment against its design criteria: ALIGNMENTCHECK <alignment> | [[Alignments]] |
+
 ### Paper space and plotting
 
 | Command | Aliases | Description | Details |
@@ -150,11 +189,39 @@ for a compact list inside the program.
 | Command | Aliases |
 |---|---|
 | `ALIGN` | `AL` |
+| `ALIGNMENT` | `CREATEALIGNMENT` |
+| `ALIGNMENTADD` | — |
+| `ALIGNMENTBEARING` | — |
+| `ALIGNMENTCONTINUITY` | — |
+| `ALIGNMENTDELETE` | — |
+| `ALIGNMENTDETACH` | — |
+| `ALIGNMENTDISTANCE` | — |
+| `ALIGNMENTCHECKSET` | — |
+| `ALIGNMENTCRITERIA` | — |
+| `ALIGNMENTSPEED` | — |
+| `ALIGNMENTCHECK` | — |
+| `ALIGNMENTEDIT` | — |
+| `ALIGNMENTINSERT` | — |
+| `ALIGNMENTINTERSECT` | — |
+| `ALIGNMENTINVERSE` | — |
+| `ALIGNMENTLABEL` | — |
+| `ALIGNMENTLABELSET` | — |
+| `ALIGNMENTLABELSTYLE` | — |
+| `ALIGNMENTLIST` | — |
+| `ALIGNMENTLOCK` | — |
+| `ALIGNMENTPROPS` | — |
+| `ALIGNMENTREMOVE` | — |
+| `ALIGNMENTREPORT` | — |
+| `ALIGNMENTSTATION` | — |
+| `ALIGNMENTSTYLE` | — |
+| `ALIGNMENTSURFACE` | — |
+| `ALIGNMENTTABLE` | — |
 | `ARC` | — |
 | `AREA` | `AA` |
 | `BENCH` | — |
 | `CIRCLE` | `C` |
 | `COPY` | `CP` |
+| `CREATEALIGNMENTFROMOBJECTS` | — |
 | `CREATEPOINTS` | `CRTPTS` |
 | `DELETE` | `DEL` |
 | `DIMALIGNED` | `DAL` |
@@ -162,9 +229,13 @@ for a compact list inside the program.
 | `DIMLINEAR` | `DLI` |
 | `DIST` | `DI` |
 | `DIVIDE` | `DIV` |
+| `EDITALIGNMENT` | — |
 | `ELEV` | `UCS` |
 | `ELLIPSE` | `EL` |
 | `EXPORTPOINTS` | `EXPPTS` |
+| `FEATURELINEFROMALIGNMENT` | — |
+| `GETPOINTFROMSTATIONOFFSET` | — |
+| `GETSTATIONOFFSET` | — |
 | `HATCH` | `H`, `BHATCH` |
 | `HELP` | — |
 | `HIDEOBJECTS` | — |
@@ -185,6 +256,7 @@ for a compact list inside the program.
 | `MTEXT` | `MT` |
 | `MVIEW` | `RECTVIEWPORT`, `RECTVP` |
 | `OFFSET` | `O` |
+| `OFFSETALIGNMENT` | — |
 | `ORBIT` | `3DORBIT`, `3DO` |
 | `OVERKILL` | `OK` |
 | `PAN` | `P` |
@@ -201,6 +273,7 @@ for a compact list inside the program.
 | `QUICKSELECT` | `QS` |
 | `RECT` | `RECTANG`, `RECTANGLE` |
 | `REGEN` | `RE` |
+| `REVERSEALIGNMENT` | `REVERSEALIGNDIRECTION` |
 | `ROTATE` | `RO` |
 | `SCALE` | `SC` |
 | `SELECT` | — |

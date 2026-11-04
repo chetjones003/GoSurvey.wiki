@@ -37,6 +37,7 @@ the places where a feature is present but not finished.
 - **[[Survey Points]]** — creating, editing, importing, and exporting the point database
 - **[[Point Groups and Surfaces]]** — rule-based groups and TIN surfaces
 - **[[Traverse Editor]]** — raw observations, Face 1/Face 2, least-squares closure, FBK import
+- **[[Alignments]]** — road and baseline centrelines: tangents, curves, spirals, stationing, labels, design checks
 - **[[Coordinate Alignment]]** — ALIGN, the 2D Helmert fit, control-point tagging
 - **[[Inquiry Commands]]** — ID, INVERSE, SURFELEV
 
