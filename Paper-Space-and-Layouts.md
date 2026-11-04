@@ -42,9 +42,18 @@ active tab beside `Model`.*
 |---|---|
 | **Rename** | Inline text field |
 | **Move or Copy…** | Reorder the layout, or duplicate it. Choose **Before layout:** (`(move to end)` is offered) and tick **Create a copy** |
+| **Duplicate** | Makes a complete copy with a unique name; the current layout stays active |
 | **Page Setup Manager…** | Paper size, orientation, plot settings — below |
 | **Viewports…** | The viewport list for this layout |
 | **Delete** | Removes the layout |
+
+`LAYOUT COPY` duplicates the current layout. `LAYOUT COPY <source> <new name>` copies a named
+layout. The new name must be unused. The copy retains its page setup, viewports and their settings,
+and paper-space objects. Undo removes the copy; redo restores it.
+
+`ARRAY` also works on selected objects in the active paper layout, with rectangular or polar
+placement. `OVERKILL` cleans supported duplicate and degenerate geometry on the active layout.
+These operations leave model geometry and other layouts unchanged.
 
 ---
 
@@ -72,10 +81,9 @@ Plotter:  PDF (vector) — built in        Where:  File
 Device name:   GoSurvey PDF (DWG To PDF)
 ```
 
-There is one output device: the built-in vector PDF writer. GoSurvey does not print to a Windows
-printer.
-
-> *Plotter selection / PDF options arrive with PDF plotting (a later update).*
+There is one output device: the built-in vector PDF writer. GoSurvey does not print directly to a
+Windows printer. Page Setup can select an existing CTB or STB file for PDF plotting; see
+[[Plotting]].
 
 ### Paper size
 
@@ -110,6 +118,7 @@ The dialog reports the result: `Plot size: 17.00 x 11.00 inches (ANSI B (11" x 1
 | **Plot object lineweights** | Honour lineweights |
 | **Plot transparency** | Honour transparency |
 | **Plot paperspace last** | Drawing order |
+| **Plot style table** | Optional existing CTB/STB file applied by the vector PDF writer |
 
 Fit to paper, centre, offset and the plot ratio all act on the PDF. Fit and centre measure the sheet's
 content (viewport frames, lines, circles, polylines and text anchors). Lineweights keep their width.
@@ -127,8 +136,13 @@ A viewport is a rectangular window on the sheet showing model space at a fixed s
 
 Two clicks define the rectangle.
 
-**Poly VP** — polygonal viewports — is on the ribbon but **disabled**: *"Polygonal viewport —
-coming in a later increment."*
+To create a viewport from an outline, run `MVIEW`, choose **Object**, and select a closed
+paper-space polyline. The viewport keeps its own copy of the outline, so the source polyline stays
+in the drawing and later edits to it do not reshape the viewport.
+
+Other `MVIEW` options are **Fit** (edge to edge on the sheet), **2** (two equal side-by-side
+windows), **3** (one full-height left window and two stacked on the right), and **4** (a 2×2 grid).
+Each option adds viewports to the active layout.
 
 ### The Viewports window
 
@@ -144,10 +158,19 @@ Per viewport:
 | **W**, **H** | Size in paper inches |
 | **Center X**, **Center Y** | The model point shown at the viewport centre |
 | **Scale (model/in)** | Model units per paper inch — the AutoCAD viewport scale. `50` gives 1" = 50' |
+| **Viewport drawing scale** | Applies a named drawing scale to the selected viewport(s), while keeping their centers and paper frames in place |
 | **Annotative scale** | The annotation scale used by this viewport, selected independently from its zoom scale. New viewports start with the drawing's current annotation scale |
+| **On** | Shows or hides model contents through this viewport; the paper frame remains |
+| **Display locked** | Prevents view pan, zoom and scale changes while keeping the viewport and frame editable |
+| **Hide in plots** | Keeps the model visible while editing and omits it from PDF output |
 | **Layer** | The viewport's own layer. **If that layer is not plottable, the viewport border is omitted from plots** — this is how you get a borderless viewport |
 
 **+ Add viewport** and **Delete viewport** manage the list.
+
+Select one or more viewport rows and choose **Viewport drawing scale** to apply the same named scale
+to all of them. `VPMATCHSCALE <scale name>` does the same from the command line, for example
+`VPMATCHSCALE 1:50`. The operation can be undone. The existing free-form scale entry remains
+available.
 
 The viewport's **Annotative scale** controls which scale-dependent annotations appear through that
 viewport. It is separate from **Scale (model/in)**, which controls the model framing. Choose it from
@@ -221,10 +244,10 @@ Layout ribbon → **Plot** (single layout) or **Batch** (several into one PDF). 
 | Draw tools have vanished from the ribbon | You are in paper space, which shows the Layout section | Switch to Model, or double-click into a viewport |
 | Zooming rescaled my viewport | VPLOCK was off while editing in place | Undo, turn **VPLOCK** on, and reframe with the Viewports window |
 | The viewport border prints | Its layer is plottable | Put the viewport on a non-plottable layer |
-| A layer I want hidden shows in one view | Layer On/Freeze are not enforced yet | Use **VP Freeze**, or `VPFREEZE` |
+| A viewport shows no model content | Its **On** control may be off, it may be frozen, or **Hide in plots** affects only PDF output | Check the viewport's **On**, **VP Freeze**, and **Hide in plots** settings |
 | DELETE does nothing on the sheet | Paper-space DELETE needs a selection | Select the objects or viewports first |
 | The sheet is the wrong size | Page setup | Right-click the layout tab ▸ **Page Setup Manager…** |
-| Poly VP is greyed out | Not implemented yet | Use a rectangular viewport |
+| MVIEW Object rejects a boundary | The selected object must be a closed paper-space polyline | Close the polyline, then run `MVIEW` → **Object** again |
 
 ---
 

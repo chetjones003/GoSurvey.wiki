@@ -46,13 +46,17 @@ model height = default text height (inches on the sheet) × model units per plot
 
 ## Plotting one layout
 
-**Ribbon (Layout):** Plot
+**Ribbon (Output):** Plot or Preview
 
 1. Switch to the layout you want. Plot is only available in paper space —
    `PLOT — switch to a paper layout first.`
-2. Press **Plot**.
-3. Choose an output path. The default filename is the layout name plus `.pdf`.
-4. The log reports `PLOT — wrote 1 page(s) to <path>`.
+2. Press **Preview** to generate the active sheet in GoSurvey's PDF viewer without choosing a
+   filename. The viewer allows annotations and **Save As…**. Preview uses the layout's saved Page
+   Setup and CTB/STB table.
+3. Press **Plot** to choose an output path. The default filename is the layout name plus `.pdf`.
+4. In **Output → Export to DWF/PDF → Export**, save the active paper layout to a vector PDF using
+   the same Page Setup and plot-style table. This action is enabled in paper space.
+5. The log reports `PLOT — wrote 1 page(s) to <path>`.
 
 There is **no typed `PLOT` command** — use the ribbon button.
 
@@ -108,7 +112,13 @@ not appear in that viewport's page.
 
 ## Page Setup plot options
 
-The layout's **Page Setup Manager** holds four placement options that the PDF plot honours:
+The layout's **Page Setup Manager** holds plot placement and an optional CTB/STB plot-style table.
+The selected table is applied to both single and batch PDF plots. CTB tables map entity colors to
+output properties; STB tables apply named styles. GoSurvey preserves imported STB assignments;
+newly created entities use the `Normal` style. Select an existing table file in Page Setup. GoSurvey
+does not include a plot-style editor or an assignment interface.
+
+The placement options are:
 
 | Option | What the PDF does |
 |---|---|
@@ -133,6 +143,7 @@ text anchors. Lineweights keep the width the layer or entity asks for.
 | `PLOT — switch to a paper layout first.` | You are in model space |
 | `PLOT — no layouts selected.` | Batch plot with nothing ticked |
 | `PLOT — no plottable layouts.` | Every selected layout is excluded |
+| `PLOT — selected plot style table could not be loaded` | The selected CTB/STB file is missing or invalid; choose a readable table or clear the selection |
 | `PLOT — no output path.` | The save dialog was cancelled |
 | `PLOT — could not open output file: <path>` | The path is not writable, or the PDF is open elsewhere |
 | `PLOT — could not create the PDF document.` / `PLOT — failed to write the PDF.` | The PDF could not be produced |
@@ -149,6 +160,7 @@ text anchors. Lineweights keep the width the layer or entity asks for.
 | Survey point labels moved after I changed the plot scale | Labels are placed in plotted inches, so they reposition by design | Set the plot scale before you finish the sheet |
 | The viewport border shows on the PDF | Its layer is plottable | Move the viewport to a non-plottable layer |
 | A layer is missing from the PDF | Its **Plot** flag is off, or it is VP-frozen in that viewport | Check the Layer Manager, **Plot** and **VP Freeze** columns |
+| A viewport's model content is missing from the PDF | The viewport is off, hidden in plots, or its layers are frozen | Check its **On**, **Hide in plots**, and viewport-frozen layer settings |
 | Fonts look wrong in the PDF | The font could not be embedded and was substituted | Read the log line naming the font; use a different text style |
 | Cannot write the PDF | The file is open in a PDF reader | Close it and plot again |
 | Batch pages came out in the wrong order | Pages follow layout order, not tick order | Reorder with **Move or Copy…** on the layout tabs |

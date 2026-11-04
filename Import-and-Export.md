@@ -29,8 +29,9 @@ independent annotative scale. DXF export uses the R2018 format so this viewport 
 | Section | Contents |
 |---|---|
 | **HEADER** | Drawing limits, extents, system variables, `$HANDSEED`, `$INSUNITS` from the `UNITS` insertion-units setting, and — when survey points are present — `$PDMODE` / `$PDSIZE` so POINT entities display as an X |
-| **TABLES** | LAYER (with plot-style pointers), VIEW, UCS, VPORT, APPID, DIMSTYLE, BLOCK_RECORD with canonical `*Model_Space` / `*Paper_Space` names |
-| **ENTITIES** | Lines, circles, arcs, ellipses, polylines, text, mtext, aligned dimensions, with layers, ACI colours, lineweights, and model-space ownership |
+| **TABLES** | LAYER (including plot-style references), VIEW, UCS, VPORT, APPID, DIMSTYLE, BLOCK_RECORD with canonical `*Model_Space` / `*Paper_Space` names |
+| **BLOCKS** | Reachable block definitions and supported member entities, including nested block references |
+| **ENTITIES** | Lines, circles, arcs, ellipses, polylines, text, mtext, aligned dimensions, block INSERTs, with layers, ACI colours, lineweights, transforms, and model-space ownership |
 | **OBJECTS** | A minimal named-object dictionary, so hosts like Civil 3D accept the file |
 
 **Survey points** are written as native `POINT` / `AcDbPoint` entities at world coordinates, with
@@ -41,9 +42,13 @@ DXF reader still sees a plain valid POINT.
 The log reports `DXF export — wrote <path>`. Anything excluded is stated:
 `DXF export — excluded …`.
 
+Block definitions and INSERTs in model space and paper layouts are written as native DXF records.
+GoSurvey re-imports supported definitions and references, preserving their transform and layout.
+Unsupported block members, malformed or cyclic references are reported and skipped safely.
+
 > **Known gaps.** Aligned dimensions are written as **exploded lines plus text**, not associative
-> `DIMENSION` entities. Some entity types have no export branch yet and are silently absent — check
-> the log line that reports exclusions, and see [[Known Limitations]].
+> `DIMENSION` entities. Dynamic ATTDEF/ATTRIB instance values are not represented by GoSurvey's
+> native DXF codec. Some other entity types remain unsupported; see [[Known Limitations]].
 
 ### Import — File → Import DXF…
 
