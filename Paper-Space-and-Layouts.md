@@ -61,6 +61,10 @@ These operations leave model geometry and other layouts unchanged.
 
 The per-layout sheet and plot settings.
 
+On the Output tab, **View Details** opens a read-only summary of the active layout's effective
+Page Setup, including its output device, paper size and orientation, plot area, scale, placement,
+and selected CTB/STB table. It is available only in paper space and does not change the drawing.
+
 **Current layout:** and **Current page setup:** are shown at the top.
 
 ### Page setups
