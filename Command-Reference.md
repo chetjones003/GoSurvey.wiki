@@ -113,13 +113,15 @@ for a compact list inside the program.
 
 | Command | Aliases | Description | Details |
 |---|---|---|---|
-| `ALIGNMENT` | `CREATEALIGNMENT` | Create an empty alignment: ALIGNMENT <name>[, <description>[, <station>[, <layer>[, <style>]]]] | [[Alignments]] |
+| `ALIGNMENT` | `CREATEALIGNMENT`, `CREATEALIGNMENTLAYOUT` | Create an alignment: no arguments opens Create Alignment - Layout; ALIGNMENT <name>[, <description>[, <station>[, <layer>[, <style>]]]][, TYPE=][, LABELSET=][, CRITERIA=][, SPEED=] | [[Alignments]] |
+| `ALIGNMENTLAYOUT` | - | Lay out an alignment by PIs: ALIGNMENTLAYOUT <name>[, CURVES\|NOCURVES][, FROM=<x> <y>][, DIRECTION=<deg>] | [[Alignments]] |
+| `ALIGNMENTCURVESETTINGS` | - | Curve and spiral settings for the layout: ALIGNMENTCURVESETTINGS [RADIUS=][, SPIRALIN=][, SPIRALOUT=] | [[Alignments]] |
 | `ALIGNMENTADD` | - | Add tangent, curve or spiral: ALIGNMENTADD <name>, TANGENT\|TANGENTTO\|CURVE\|CURVELEN\|SPIRAL, ... | [[Alignments]] |
 | `ALIGNMENTLIST` | - | Report alignments, stations and entities: ALIGNMENTLIST [<name>] | [[Alignments]] |
 | `ALIGNMENTDELETE` | - | Delete an alignment: ALIGNMENTDELETE <name> | [[Alignments]] |
 | `GETSTATIONOFFSET` | - | Station and offset of a point: GETSTATIONOFFSET <alignment>, <x>, <y> | [[Alignments]] |
 | `GETPOINTFROMSTATIONOFFSET` | - | Point at a station and offset: GETPOINTFROMSTATIONOFFSET <alignment>, <station>, <offset> | [[Alignments]] |
-| `CREATEALIGNMENTFROMOBJECTS` | - | Convert selected lines/arcs/polylines: CREATEALIGNMENTFROMOBJECTS <name>[, START=][, FILLET=][, REVERSE] | [[Alignments]] |
+| `CREATEALIGNMENTFROMOBJECTS` | `CREATEALIGNMENTENTITIES` | Alignment from lines/arcs/polylines: CREATEALIGNMENTFROMOBJECTS (pick them) \| <name>[, START=][, FILLET=][, REVERSE][, ERASE] | [[Alignments]] |
 | `ALIGNMENTEDIT` | - | Edit an alignment parameter: ALIGNMENTEDIT <name>, <entity#>, BEARING\|LENGTH\|RADIUS\|STARTRADIUS\|DELTA\|DIRECTION\|CONSTRAINT, <value> | [[Alignments]] |
 | `ALIGNMENTLOCK` | - | Lock a parameter: ALIGNMENTLOCK <name>, <entity#>, RADIUS\|LENGTH\|BEARING\|STATION, ON\|OFF | [[Alignments]] |
 | `ALIGNMENTINSERT` | - | Insert tangent, curve or spiral: ALIGNMENTINSERT <name>, <after#>, TANGENT\|CURVE\|SPIRAL, ... | [[Alignments]] |
@@ -189,10 +191,11 @@ for a compact list inside the program.
 | Command | Aliases |
 |---|---|
 | `ALIGN` | `AL` |
-| `ALIGNMENT` | `CREATEALIGNMENT` |
+| `ALIGNMENT` | `CREATEALIGNMENT`, `CREATEALIGNMENTLAYOUT` |
 | `ALIGNMENTADD` | — |
 | `ALIGNMENTBEARING` | — |
 | `ALIGNMENTCONTINUITY` | — |
+| `ALIGNMENTCURVESETTINGS` | — |
 | `ALIGNMENTDELETE` | — |
 | `ALIGNMENTDETACH` | — |
 | `ALIGNMENTDISTANCE` | — |
@@ -207,6 +210,7 @@ for a compact list inside the program.
 | `ALIGNMENTLABEL` | — |
 | `ALIGNMENTLABELSET` | — |
 | `ALIGNMENTLABELSTYLE` | — |
+| `ALIGNMENTLAYOUT` | — |
 | `ALIGNMENTLIST` | — |
 | `ALIGNMENTLOCK` | — |
 | `ALIGNMENTPROPS` | — |
@@ -221,7 +225,7 @@ for a compact list inside the program.
 | `BENCH` | — |
 | `CIRCLE` | `C` |
 | `COPY` | `CP` |
-| `CREATEALIGNMENTFROMOBJECTS` | — |
+| `CREATEALIGNMENTFROMOBJECTS` | `CREATEALIGNMENTENTITIES` |
 | `CREATEPOINTS` | `CRTPTS` |
 | `DELETE` | `DEL` |
 | `DIMALIGNED` | `DAL` |
