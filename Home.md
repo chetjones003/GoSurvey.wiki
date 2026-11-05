@@ -7,7 +7,7 @@ and it exchanges drawings with AutoCAD and Civil 3D through DXF, DWG, and CSV.
 This wiki is the **end-user manual**. It documents what the program actually does today, including
 the places where a feature is present but not finished.
 
-> **Current version:** 0.7.7 · Windows x64 · [Releases](https://github.com/chetjones003/GoSurvey/releases)
+> **Current version:** 0.6.0 · Windows x64 · [Releases](https://github.com/chetjones003/GoSurvey/releases)
 
 ---
 
@@ -25,6 +25,7 @@ the places where a feature is present but not finished.
 - **[[Drawing Tools]]** — LINE, POLYLINE, ARC, CIRCLE, ELLIPSE, RECT, HATCH
 - **[[Modify Tools]]** — MOVE, COPY, ROTATE, SCALE, OFFSET, TRIM, JOIN, DELETE, OVERKILL, ALIGN
 - **[[Object Selection]]** — picking, windows, cycling, grips, QUICKSELECT, isolation
+- **[[Alignments]]** — road and utility centrelines: tangents, curves, stationing, station/offset
 - **[[Object Snaps]]** — the eight snap types, the OSNAP toggle, and the one-shot override
 - **[[Coordinate Input]]** — what you may type at a point prompt, and what you may not
 - **[[Drafting Aids]]** — Ortho, grid, dynamic input, elevation and the work plane
@@ -36,8 +37,8 @@ the places where a feature is present but not finished.
 
 - **[[Survey Points]]** — creating, editing, importing, and exporting the point database
 - **[[Point Groups and Surfaces]]** — rule-based groups and TIN surfaces
-- **[[Traverse Editor]]** — raw observations, Face 1/Face 2, least-squares closure, FBK import
-- **[[Alignments]]** — road and baseline centrelines: tangents, curves, spirals, stationing, labels, design checks
+- **[[Traverse Editor]]** — raw observations, Face 1/Face 2, GPS vectors, least-squares closure,
+  a command-language editor, and raw-format import (FBK, STAR\*NET, RW5, JobXML)
 - **[[Coordinate Alignment]]** — ALIGN, the 2D Helmert fit, control-point tagging
 - **[[Inquiry Commands]]** — ID, INVERSE, SURFELEV
 
@@ -48,7 +49,7 @@ the places where a feature is present but not finished.
 - **[[Plotting]]** — Page Setup Manager, Plot, Batch Plot
 - **[[PDF Underlays]]** — attaching a PDF and snapping to it
 - **[[Import and Export]]** — DXF, DWG, CSV, FBK, glTF/GLB, STL, JSON
-- **[[Files and Drawings]]** — the `.dwg` file, drawing tabs, templates, updates
+- **[[Files and Drawings]]** — DWG drawings, drawing tabs, templates, updates
 
 ## Reference
 
