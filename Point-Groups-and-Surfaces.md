@@ -37,7 +37,7 @@ criterion.
 exactly one, everything else is literal. Case-insensitivity is deliberate — field codes are typed
 in the field, and `eg` meaning something different from `EG` would be a trap.
 
-![Point Groups](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/08-point-groups.png)
+![Point Groups](wiki-img:08-point-groups.png)
 
 *A group keyed on **Raw description matches** = `EG`, so office edits to the description cannot
 break it.*
@@ -89,12 +89,26 @@ A surface is a **TIN** — a triangulation of the points in the groups you choos
 **At least three points are required.** With fewer, the dialog says
 `N point(s) selected — need at least 3.` and Create is unavailable.
 
-![Surfaces panel](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/09-surfaces.png)
+![Create Surface dialog](wiki-img:09b-surfaces-panel.png)
 
-*A surface built from the `Existing Ground` group — 500 points, 982 triangles, elevation 103.52 to
-136.62 — with the TIN drawn behind it.*
+*The Create Surface dialog — choose **TIN surface**, name, style, and layer. After **OK**, assign
+point groups in the Surfaces manager.*
+
+![Surface Style dialog](wiki-img:09-surfaces.png)
+
+*The Surface Style dialog — Display tab — controlling contour colours, triangle visibility, and
+other surface display components.*
 
 ### The surface list
+
+Open **Surfaces** from the Survey ribbon or Toolspace to see every surface, its point/triangle
+counts, elevation range, and the groups it was built from. **Surface Properties → Statistics**
+reports the same numbers in full.
+
+![Surface Properties — Statistics](wiki-img:09c-surfaces-list.png)
+
+*Surface Properties for a built TIN — 500 points, 982 triangles, elevation 103.52 to 136.62, with
+plan area and slope statistics.*
 
 | Element | Meaning |
 |---|---|
@@ -130,10 +144,10 @@ To read a surface in three dimensions, **orbit it**. Type `ORBIT` (`3DO`) and dr
 differences become obvious as the mesh tilts, which is the check that catches a bad shot or a spike
 in the triangulation. `SURFELEV` gives you the numbers.
 
-![Orbited TIN surface](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/11-surface-3d.png)
+![Orbited TIN surface](wiki-img:11-surface-3d.png)
 
-*The same surface after `ORBIT`. The ViewCube (top right) shows the view is no longer plan. This is
-a wireframe of triangle edges — no visual style fills it.*
+*The same surface after `ORBIT`. The ViewCube (top right) shows the view is no longer plan — major
+and minor contours, survey points, and the Toolspace surface definition are all visible.*
 
 See [[Views and Navigation]].
 
@@ -186,34 +200,77 @@ when the surface is rebuilt. This does not add the rows to the drawing's survey 
 
 **Reduced LOD** and **High LOD** change the selected surface's viewport triangle detail. Reduced LOD
 keeps every fourth TIN face for display; the full surface remains in use for elevation queries,
-selection, plotting, and export. The choice is saved with the drawing. The command-line forms are
-`SURFLODLOW <surface name>` and `SURFLODHIGH <surface name>`.
+selection, plotting, and export. The choice is saved with the drawing.
+The command-line forms are `SURFLODLOW <surface name>` and `SURFLODHIGH <surface name>`.
 
 **Move to Surface** changes only the elevation of selected block references. Every selected block
-must fall inside the selected surface; if any block is outside, none are moved. To use the command
-line, select the block references and run `MOVETOSURFACE <surface name>`.
+must fall inside the selected surface; if any block is outside, none are moved.
+To use the command line, select the block references and run `MOVETOSURFACE <surface name>`.
+
+**Add Labels** supports linked spot elevations, slopes between two picked points, contour labels,
+and watershed basin labels. **Add Legend** inserts an updateable drawing table for the selected
+surface's elevation, slope, slope-arrow, contour, or watershed analysis. Typed forms are
+`SURFLABEL <surface>, SPOT, x, y`, `SURFLABEL <surface>, SLOPE, x1, y1, x2, y2`,
+`SURFLABEL <surface>, CONTOUR, elevation, x, y`, `SURFLABEL <surface>, WATERSHED`, and
+`SURFACELEGEND <surface>, <ELEVATION|SLOPE|SLOPEARROW|CONTOUR|WATERSHED>, x, y`.
+Surface-linked labels and legends refresh when the source surface is rebuilt.
+
+**Crossing BL** lists crossings between a surface's breaklines and resolves one crossing locally
+with `SURFCROSSBL <surface>, RESOLVE, x, y, HIGHER|LOWER|AVERAGE|TRIM-A|TRIM-B|elevation`.
+The shared linework is unchanged. **Visibility** supports line of sight and a zone of visual
+influence, for example `SURFACEVISIBILITY <surface>, LOS, eyeX, eyeY, eyeHeight, targetX, targetY,
+targetHeight`.
+
+**Drape Image** attaches a readable PNG, JPEG, or BMP at a model-space location and clips it to the
+selected TIN. Rebuilding the TIN updates the drape. The ribbon prompts for the image, lower-left
+placement, size, and rotation; the command forms are `IMAGEATTACH <path>, x, y, width, height,
+rotation-degrees` and `SURFDRAPE <surface>, <image-id>`.
+
+**Create Profile** samples a saved existing-ground profile along a horizontal alignment and places
+its profile view. Supply the alignment, profile name, sample interval, view origin, and positive
+horizontal and vertical scales. Profiles keep uncovered stations as gaps and refresh when the
+surface is rebuilt. `SURFACELIST` reports the stable surface ID used by project references.
+
+**Data Shortcut** is available only in a writable project. Save the source drawing in the project,
+select its surface, and create the shortcut. In another project drawing, create a read-only surface
+reference using the project-relative source drawing path and ID, for example
+`CREATESURFACEREFERENCE Drawings/site.dwg, 42, Existing Ground`. References refresh when opened;
+if the source is missing, the last saved display remains available. Surface definition edits are
+refused on references, while their local name and display style can be changed.
 
 ---
 
-## Grading groups and editing
+## Grading groups and earthwork volumes
 
-The **Grading** tools can target a surface, a horizontal distance with a signed grade, an absolute
-elevation, or an elevation relative to the baseline. Named criteria are saved in the drawing and
-can be saved, updated, deleted, and undone. Applying one creates a new grading result; later preset
-edits do not change results that already exist. If a preset refers to a surface that has been
-deleted, GoSurvey reports that the target is unavailable rather than substituting another surface.
+Create grading results with `GRADING`, then select the daylight feature lines to group.
+Type `GRADINGGROUP Earthwork` to create a named group and add the selected gradings.
+The group appears as an ordinary surface in Surface Manager and supports `SURFELEV`.
+You can also open any ribbon **Grading** tool and type `Group Earthwork` at its prompt;
+`Group Earthwork, Remove` and `Group Earthwork, List` work there too.
 
-Use **Copy criteria to new baseline** to create an independent grading using an existing result's
-inputs. Group tools add or remove selected grading results, list group members, and add a closed
-feature line as an infill boundary. Deleting a grouped grading removes its contribution from the
-group as part of the same operation. Group surfaces still require explicit rebuilding after member
-geometry changes.
+- `GRADINGGROUP Earthwork, Add` adds selected grading results, moving them out of any previous group.
+- `GRADINGGROUP Earthwork, Remove` removes selected members and rebuilds the surface.
+- `GRADINGGROUP Earthwork, List` lists the group's members.
+- `VOLUMES Ground, Earthwork` reports cut, fill and net against the existing-ground surface.
 
-`FLELEVEDIT` opens a table with station, elevation, length ahead, grade back, and grade ahead. It
-supports elevation and grade edits, raising or lowering elevations, and inserting or deleting
-elevation points. Each applied edit is one undo step.
+The design surface covers the slopes between each baseline and its daylight line. It does not
+fill the interior of a closed pad or bridge the land between separate gradings. A group without
+members has no surface triangles. Membership and the baked surface survive DWG save/reopen.
 
----
+Baseline and target-surface edits do not automatically regrade a member or change its group's
+surface. Explicitly rebuild a grading with `GRADING`, or re-add it after rebuilding, to refresh
+its contribution. Incomplete daylight lines must be rebuilt before they can be grouped.
+
+The **Grading** palette also supports distance, absolute-elevation and relative-elevation targets.
+Use **Copy criteria to new baseline** to make a separate grading from an existing result's values.
+Named criteria are saved with the drawing; saving, updating or deleting one can be undone. Applying
+a preset creates a new result and does not link it to the preset. If its saved target surface has
+been deleted, GoSurvey reports the missing target instead of choosing another surface.
+
+The same palette can add or remove group members, add a closed feature line as an infill boundary,
+list a group's members and delete a feature line together with its group contribution. The
+**FLELEVEDIT** table shows station, elevation, length ahead and grades; edit elevations or grades,
+raise/lower elevations, and insert or delete elevation points. Each applied edit is one undo step.
 
 ## Common problems
 
