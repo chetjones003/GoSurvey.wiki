@@ -186,10 +186,12 @@ when the surface is rebuilt. This does not add the rows to the drawing's survey 
 
 **Reduced LOD** and **High LOD** change the selected surface's viewport triangle detail. Reduced LOD
 keeps every fourth TIN face for display; the full surface remains in use for elevation queries,
-selection, plotting, and export. The choice is saved with the drawing.
+selection, plotting, and export. The choice is saved with the drawing. The command-line forms are
+`SURFLODLOW <surface name>` and `SURFLODHIGH <surface name>`.
 
 **Move to Surface** changes only the elevation of selected block references. Every selected block
-must fall inside the selected surface; if any block is outside, none are moved.
+must fall inside the selected surface; if any block is outside, none are moved. To use the command
+line, select the block references and run `MOVETOSURFACE <surface name>`.
 
 ---
 
