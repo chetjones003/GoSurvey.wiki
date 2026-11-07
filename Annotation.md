@@ -139,7 +139,7 @@ bottom opens the full dialog.
 |---|---|
 | **Styles:** | The list of styles, with **All styles** filtering |
 | **Font** | Font Name (`(default)` unless set), **Use Big Font**, Font Style (Regular / Bold / Italic / Bold Italic) |
-| **Size** | Height, **Annotative** |
+| **Size** | Height, **Annotative** (new text made with an annotative style is annotative and follows the annotation scale; text already drawn keeps its own setting) |
 | **Effects** | Backwards, Oblique Angle |
 | **Preview** | Live `AaBb12` sample |
 | **Buttons** | **New…**, **Set Current**, **Apply**, **Delete**, **Cancel**, **Help** |
@@ -276,6 +276,18 @@ inch**. Changing it:
 - repositions **survey point labels**, which are laid out in plotted inches around their point.
 
 Existing text is not resized. See [[Plotting]].
+
+### Annotation scale in model space
+
+The **annotation scale** list on the status bar sizes annotative objects in model space, as in AutoCAD.
+Choosing a scale resizes them and never moves the view. Annotative objects are:
+
+- **survey points**, their markers and their labels (annotative by default);
+- **position markers**;
+- dimensions, multileaders and text marked **Annotative**.
+
+Objects that are not annotative keep the plot scale above. Paper space keeps its own viewport
+annotation scale. See [[Views and Navigation]].
 
 ---
 
