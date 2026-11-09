@@ -16,9 +16,10 @@ Every key GoSurvey listens for.
 | `Ctrl+Y` | Redo | Alternative binding |
 | `Ctrl+C` | Copy selection to the clipboard | Not while typing |
 | `Ctrl+V` | Paste from the clipboard at the cursor | Not while typing |
+| `Ctrl+X` | Cut: copy the selection to the clipboard, then erase it | Not while typing; refused in a read-only drawing (see Modify Tools) |
 | `Delete` | Start DELETE | Erases the selection immediately if there is one; otherwise asks for a window. Not while typing |
 
-`Ctrl+Z`, `Ctrl+Y`, `Ctrl+C`, `Ctrl+V`, and `Delete` are **suppressed while a text field has
+`Ctrl+Z`, `Ctrl+Y`, `Ctrl+C`, `Ctrl+X`, `Ctrl+V`, and `Delete` are **suppressed while a text field has
 focus**, so they behave as ordinary text editing there.
 
 ---
