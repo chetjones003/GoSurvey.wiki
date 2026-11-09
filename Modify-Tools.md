@@ -255,7 +255,7 @@ are reported in the command log.
 
 > **Note on Cut** — Cut copies the selection to the clipboard, then erases it, so one Undo brings
 > the objects back. It needs a selection. Cut works only when the clipboard can carry every selected
-> object. Otherwise Cut does nothing, erases nothing, and names the first object it cannot carry: for example a surface, feature line, mesh, solid, pipe run, point cloud or PDF
+> object. Otherwise Cut does nothing, erases nothing, and names the first object it cannot carry: for example a surface, feature line, alignment, mesh, solid, pipe run, point cloud or PDF
 > underlay in model space, or a table, block or leader in a paper layout. A selected section plane
 > or paper viewport also refuses Cut. Deselect those objects first. Cut is refused in a read-only
 > drawing.

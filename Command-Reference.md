@@ -585,7 +585,6 @@ Some things are only reachable from the interface:
 | Import and Export DXF / DWG | **File** menu |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Shift+Z`, Edit menu, ribbon |
 | Copy / Paste to clipboard | `Ctrl+C` / `Ctrl+V`, Edit menu, ribbon |
-| Cut | Right-click ▸ Clipboard ▸ Cut, `Ctrl+X` |
 | Options | **View → Settings…** |
 | Plot and Batch Plot | **Layout ribbon** in paper space |
 | Page Setup Manager, Viewports, Move or Copy layout | Right-click a layout tab |
