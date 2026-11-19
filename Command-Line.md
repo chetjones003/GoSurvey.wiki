@@ -108,6 +108,9 @@ Once a command is running, the input takes its arguments rather than command nam
 The hint line always names the options that are valid **right now**, and you can click them instead
 of typing.
 
+At the `LINE` next-point prompt, press **Enter** to finish the chain and keep the segments already
+drawn.
+
 Full coordinate and angle syntax: [[Coordinate Input]]
 
 ---
