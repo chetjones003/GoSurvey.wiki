@@ -77,6 +77,12 @@ A circle's area is also listed here. `AREA` reports typed points or a closed pol
 `DIMALIGNED`, `DIMLINEAR`, and `DIMANGULAR` selections show their defining points and text
 placement.
 
+### Section plane
+
+Selecting the section plane shows whether clipping is active, whether the plane follows the current
+UCS or a picked face, its origin and normal, offset, flip state, and whether its extent follows the
+model bounds or has a custom width and height.
+
 ### Survey point
 
 Selecting a survey marker shows *Survey — 1 point*:
