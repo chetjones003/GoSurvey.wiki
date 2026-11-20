@@ -65,8 +65,9 @@ See [[Files and Drawings]] for how drawing compatibility is handled across updat
 
 ## Starting the application
 
-A splash screen appears while the program loads, then the main window opens with one empty drawing
-tab named **Drawing 1**.
+A splash screen appears while the program loads, then the **Start** screen opens without an active
+drawing. Commands are available after you open or create one; the first drawing you create is
+**Drawing 1**.
 
 Take a moment with [[User Interface]] — the manual assumes you know where the ribbon, command line,
 Properties panel, and status bar are.
@@ -77,7 +78,7 @@ Properties panel, and status bar are.
 
 **File → New**
 
-A new tab appears named `Drawing 2`, `Drawing 3`, and so on. Each tab is a **completely independent
+A new tab appears named `Drawing 1` (then `Drawing 2`, `Drawing 3`, and so on). Each tab is a **completely independent
 document**: its own geometry, layers, survey points, paper layouts, plot scale, and undo history.
 Switching tabs switches all of it.
 

@@ -24,7 +24,8 @@ The panel shows the settings that new objects will inherit:
 ## General section
 
 Present for every selected object. The panel header reports what is selected — `Selected: 1
-object(s)` — and names the type below it.
+object(s)` — and names the type below it. Every selectable object is identified by type; a single
+selection also shows its object index and any object-specific details the panel provides.
 
 | Field | Notes |
 |---|---|
