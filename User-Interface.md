@@ -205,6 +205,38 @@ Bottom of the window.
 
 ---
 
+## Help (F1)
+
+Press **`F1`** anywhere to open the in-app **GoSurvey User Manual**. The window that opens depends
+on context:
+
+| Context | Page opened |
+|---|---|
+| Command bar showing suggestions | The page for the suggestion under the mouse, else the highlighted one |
+| Hovering a ribbon button, flyout entry or status-bar control | That command's page, or the topic for the control |
+| A command is running (or ran last) | That command's page |
+| Otherwise | **Home** |
+
+Aliases resolve to their command (`L` opens **LINE**). A command without its own page opens the
+topic page that documents it, scrolled to its heading, or the [[Command Reference]].
+
+Type in **Search the manual** above the page list to search every page, including the individual
+command pages. All words must appear; pages with a word in the title come first. Press **Enter** to
+open the top result. The page scrolls to the first match. Clear the box to return to the contents.
+
+The bar above the page has **Back** and **Forward** (`Alt+←` / `Alt+→`), **Home**, and the page's place
+in the manual (for example *Commands › LINE*). Each command page opens with a card listing the
+command and, where they exist, its aliases, ribbon location and overview page.
+
+![In-app user manual](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/20-in-app-wiki.png)
+
+*The bundled wiki reader — sidebar navigation on the left, markdown content on the right. The same
+content ships in `resources/wiki/` and syncs from the GitHub wiki.*
+
+See [[Keyboard Shortcuts]] and [[Command Line]].
+
+---
+
 ## Dialogs and panels
 
 These open as separate windows.
