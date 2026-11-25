@@ -116,8 +116,9 @@ These appear on the Options menu and do nothing yet — the editor says so when 
 
 A selected MTEXT shows a grip at each corner of its frame and one at its insertion point. The corner
 grips sit on the frame as drawn, so they follow the text's rotation and, for annotative text, the
-annotation scale. Drag a corner to resize the frame along the text's own direction; the opposite
-corner stays put and the rotation is kept. Drag the insertion grip to move the text. `Esc` during a
+annotation scale. Drag a corner to change the wrap width along the text's own direction; the opposite
+corner stays put and the rotation is kept. The frame's height always follows the wrapped text, as in
+AutoCAD, so the grips enclose everything that is drawn. Drag the insertion grip to move the text. `Esc` during a
 drag cancels it.
 
 MOVE, ROTATE, MIRROR, SCALE, STRETCH and ALIGN keep the insertion point, attachment, rotation and
@@ -145,7 +146,7 @@ bottom opens the full dialog.
 |---|---|
 | **Styles:** | The list of styles, with **All styles** filtering |
 | **Font** | Font Name (`(default)` unless set), **Use Big Font**, Font Style (Regular / Bold / Italic / Bold Italic) |
-| **Size** | Height, **Annotative** (new text made with an annotative style is annotative and follows the annotation scale; text already drawn keeps its own setting) |
+| **Size** | Height, **Annotative** (on unless you untick it: new text made with an annotative style is annotative and follows the annotation scale; text already drawn keeps its own setting) |
 | **Effects** | Backwards, Oblique Angle |
 | **Preview** | Live `AaBb12` sample |
 | **Buttons** | **New…**, **Set Current**, **Apply**, **Delete**, **Cancel**, **Help** |
@@ -291,6 +292,9 @@ Choosing a scale resizes them and never moves the view. Annotative objects are:
 - **survey points**, their markers and their labels (annotative by default);
 - **position markers**;
 - dimensions, multileaders and text marked **Annotative**.
+
+New TEXT and MTEXT is annotative unless its text style has **Annotative** unticked, so it is drawn at
+the scale shown on the status bar.
 
 Objects that are not annotative keep the plot scale above. Paper space keeps its own viewport
 annotation scale. See [[Views and Navigation]].
