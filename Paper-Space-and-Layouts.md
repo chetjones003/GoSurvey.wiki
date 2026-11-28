@@ -235,6 +235,10 @@ follow the drawing's point mode (`PDMODE`) and size (`PDSIZE`).
 - `DELETE` in paper space requires a selection first —
   `DELETE — select paper object(s) or viewport(s) first.`
 - `ROTATE` likewise — `ROTATE — select paper object(s) first.`
+- `MOVE`, `COPY`, `ROTATE`, `SCALE`, `MIRROR` and `STRETCH` treat sheet objects exactly as they treat
+  the same objects in model space: a multileader rotates, scales and mirrors, mirrored text stays
+  readable, a scaled dimension re-measures, and `STRETCH` moves an insert, multileader, spline or
+  table by the same rules. `MIRROR` on a sheet always keeps the source.
 - `ORBIT` refuses — a sheet is 2D.
 
 ---
