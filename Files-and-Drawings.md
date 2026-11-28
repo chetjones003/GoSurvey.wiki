@@ -46,6 +46,8 @@ Tabs can be hidden with **Settings → Display → Display File Tabs**.
 
 GoSurvey includes **automatic recovery saves (autosave)** enabled by default (every 5 minutes). Recovery copies are stored separately under `%APPDATA%\GoSurvey\autosave` so your `.dwg` files are never overwritten automatically. After an unexpected exit, GoSurvey offers to restore any unsaved drawings on the next launch (also accessible anytime via **File → Drawing Recovery…** or `DRAWINGRECOVERY`). Configure or disable autosave under **Settings → Files → Autosave**.
 
+Run `BCLOSE` to leave the block editor before switching tabs, opening or creating a drawing, saving, exporting DWG or DXF, saving a template, or closing a drawing or GoSurvey.
+
 There is no recent-files list.
 
 ---
