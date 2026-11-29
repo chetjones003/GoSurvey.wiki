@@ -238,7 +238,9 @@ follow the drawing's point mode (`PDMODE`) and size (`PDSIZE`).
 - `MOVE`, `COPY`, `ROTATE`, `SCALE`, `MIRROR` and `STRETCH` treat sheet objects exactly as they treat
   the same objects in model space: a multileader rotates, scales and mirrors, mirrored text stays
   readable, a scaled dimension re-measures, and `STRETCH` moves an insert, multileader, spline or
-  table by the same rules. `MIRROR` on a sheet always keeps the source.
+  table by the same rules. `MIRROR` on a sheet always keeps the source. Picking and box selection
+  follow each object's drawn shape too: an arc is picked on its sweep, and a window must enclose a
+  polyline's curved segments.
 - `ORBIT` refuses — a sheet is 2D.
 
 ---
