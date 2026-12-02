@@ -52,8 +52,9 @@ Block definitions and INSERTs in model space and paper layouts are written as na
 GoSurvey re-imports supported definitions and references, preserving their transform and layout.
 Unsupported block members, malformed or cyclic references are reported and skipped safely.
 
-> **Known gaps.** Aligned dimensions are written as **exploded lines plus text**, not associative
-> `DIMENSION` entities. Dynamic ATTDEF/ATTRIB instance values are not represented by GoSurvey's
+> Standard DXF exports show dimensions as **lines plus text** in other CAD applications.
+> GoSurvey restores editable dimensions when the file still contains its dimension definitions.
+> Dynamic ATTDEF/ATTRIB instance values are outside GoSurvey's
 > native DXF codec. Some other entity types remain unsupported; see [[Known Limitations]].
 
 ### Import — File → Import DXF…
