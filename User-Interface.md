@@ -6,16 +6,24 @@
 floating command bar over the viewport, the ViewCube top right, and the status bar along the
 bottom.*
 
-The window is laid out top to bottom: **menu bar**, **ribbon**, **drawing tabs**, **drawing
+The window is laid out top to bottom: **title bar**, **ribbon**, **drawing tabs**, **drawing
 viewport** (with the **Properties / Reports** panel docked left), **command line**, and the
 **status bar** across the bottom. GoSurvey opens on Start without an active drawing; create or open
 one before entering drawing commands.
 
 ---
 
-## Menu bar
+## Start page
 
-Only three menus. Almost everything else is on the ribbon or the command line.
+In the updated beta interface, choose **New drawing**, **Open drawing**, **New project**, or **Open project** to get
+to work. Recent drawings open from preview cards. Use the search box to filter by
+name or path, or switch to the list view to scan drawing details. **Getting started**
+walks through a first drawing. **User guide** opens the documentation index.
+
+## Title bar
+
+Select **GoSurvey** or press `Alt+F` to open the application menu. With a drawing
+open, the adjacent buttons give quick access to New, Open, Save, Undo, and Redo.
 
 ### File
 

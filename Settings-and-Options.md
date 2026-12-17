@@ -2,11 +2,17 @@
 
 **View → Settings…**, or right-click in the viewport ▸ **Options…**
 
-The dialog has eleven tabs. **Apply** writes the settings to
-`%APPDATA%\GoSurvey\gosurvey-user.json` and confirms `Settings applied (gosurvey-user.json).`; a failure says
-*Error: failed to write gosurvey-user.json (check directory permissions).*
+In the updated beta interface, choose a category in the sidebar. **Apply** saves
+changes and keeps Settings open. **OK** saves and closes it. **Cancel** discards
+changes made since the last Apply.
 
-The top of the dialog reports the **Current profile** (`<<GoSurvey>>`) and the **Current drawing**.
+Under **Display**, choose the **Model viewport background** or select
+**Use theme color** to restore the default. Paper layouts keep their sheet color.
+
+**Object Snap** contains running 2D and 3D snap modes, tracking, aperture, and
+marker size. **MTEXT Editor** controls the formatting toolbar, ruler, and uppercase
+typing. **Survey Points** includes display precision and defaults for new blank
+drawings.
 
 ![Options dialog](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/12-options.png)
 
@@ -92,11 +98,9 @@ Recovery files are cleaned up automatically when a drawing is saved or closed no
 
 ### Crosshair
 
-**Crosshair size**, **Crosshair details**, **Color**, **Line thickness (px)**.
-
-Crosshair appearance, including `CROSSHAIR3D`, background, object snaps, and screen-pixel
-text and dimension controls apply across tabs. The active drawing carries its own visual style
-and `ISOLINES` value. **Settings → Drafting** sets the isoline default for new blank drawings.
+In **Settings → Drafting**, choose the crosshair size, color, and pickbox size. The
+crosshair lines are one physical pixel wide. At **100%**, both lines extend to the
+edges of the viewport from any cursor position.
 
 ### Zoom
 
