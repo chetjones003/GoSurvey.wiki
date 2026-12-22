@@ -65,8 +65,8 @@ See [[Files and Drawings]] for how drawing compatibility is handled across updat
 
 ## Starting the application
 
-A splash screen appears while the program loads, then the **Start** screen opens without an active
-drawing. Commands are available after you open or create one; the first drawing you create is
+An animated splash screen appears while the program loads, then the **Start** screen opens with your
+recent drawings and projects, **Open drawing**, and **New drawing**, and without an active drawing. Commands are available after you open or create one; the first drawing you create is
 **Drawing 1**.
 
 Take a moment with [[User Interface]] — the manual assumes you know where the ribbon, command line,
