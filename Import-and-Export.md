@@ -34,7 +34,7 @@ independent annotative scale. DXF export uses the R2018 format so this viewport 
 | **HEADER** | Drawing limits, extents, system variables, `$HANDSEED`, `$INSUNITS` from the `UNITS` insertion-units setting, and — when survey points are present — `$PDMODE` / `$PDSIZE` so POINT entities display as an X |
 | **TABLES** | LAYER (including plot-style references), VIEW, UCS, VPORT, APPID, DIMSTYLE, BLOCK_RECORD with canonical `*Model_Space` / `*Paper_Space` names |
 | **BLOCKS** | Reachable block definitions and supported member entities, including nested block references |
-| **ENTITIES** | Lines, circles, arcs, ellipses, polylines, text, mtext, aligned dimensions, block INSERTs, with layers, ACI colours, lineweights, transforms, and model-space ownership |
+| **ENTITIES** | Lines, circles, arcs, ellipses and elliptical arcs, polylines, text, mtext, aligned dimensions, block INSERTs, with layers, ACI colours, lineweights, transforms, and model-space ownership |
 | **OBJECTS** | A minimal named-object dictionary, so hosts like Civil 3D accept the file |
 
 **Survey points** are written as native `POINT` / `AcDbPoint` entities at world coordinates, with
@@ -59,7 +59,7 @@ Unsupported block members, malformed or cyclic references are reported and skipp
 
 ### Import — File → Import DXF…
 
-Brings in model-space geometry: lines, circles, arcs, ellipses, polylines, and common annotations.
+Brings in model-space geometry: lines, circles, arcs, ellipses and elliptical arcs, polylines, and common annotations.
 
 | Behaviour | Detail |
 |---|---|
