@@ -43,6 +43,10 @@ GoSurvey checks for a newer version **each time it opens**. A short *"Checking f
 dialog appears while it does; with no internet connection the check is skipped, and if it is slow
 you can press **Continue without checking**.
 
+The *"What's New"* window (open it any time from the **Help** menu) groups the changes by topic. Pick
+another version from the list on the left to read its notes, or **Feature overview** for a summary of
+what GoSurvey can do.
+
 Nothing downloads or installs on its own. When an update exists you choose **Update Now**,
 **Remind Me Later**, or **Skip This Version**. Choosing to update downloads the installer, verifies
 it against a SHA-256 published with the release, prompts you to save open drawings, then installs
