@@ -75,7 +75,7 @@ Active only while the in-drawing rich-text editor is open.
 | `Ctrl+C` / `Ctrl+X` | Copy / cut **inside the text box** |
 | `Ctrl+R` | Find and Replace |
 | `Ctrl+F` | Insert Field — *not supported yet* |
-| `Ctrl+F1` | Minimize or expand the ribbon (not on the Start page) |
+| `Ctrl+F1` | Minimize or expand the ribbon (not on the Start page); also in the PDF viewer |
 | `F1` | Help |
 | `Esc` | Cancel the edit |
 
