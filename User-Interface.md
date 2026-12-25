@@ -110,8 +110,11 @@ way and remembers its own choice.
 Above the viewport. Each tab is an independent document — geometry, layers, survey points, paper
 layouts, plot scale, and undo history are all per-tab. Switching tabs switches all of it.
 
-The active tab is raised, with an amber line under it. **Start** cannot be closed; each drawing has its own close
-button, and **+** opens a new drawing. Long names are shortened to keep the close button visible;
+An open project has a tab too, with a folder icon, which shows its Home page. The tabs stay visible on
+**Start** and on a project's Home page while anything is open. See [[Files and Drawings]].
+
+The active tab is raised, with an amber line under it. **Start** cannot be closed; each project and drawing has its
+own close button, and **+** opens a new drawing, in the project when its Home page is showing. Long names are shortened to keep the close button visible;
 scroll buttons appear when the open drawings do not fit.
 
 Tabs can be hidden with **Settings → Display → Display File Tabs**.

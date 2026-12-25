@@ -86,7 +86,7 @@ A new tab appears named `Drawing 1` (then `Drawing 2`, `Drawing 3`, and so on). 
 document**: its own geometry, layers, survey points, paper layouts, plot scale, and undo history.
 Switching tabs switches all of it.
 
-When no project drawing is active, **File → New** opens the **New Drawing** chooser. Choose
+When no project is active, **File → New** opens the **New Drawing** chooser. Choose
 **Blank Drawing** for an empty drawing, or select one of the bundled or personal `.gst` templates
 to load its contents into a fresh tab. The source template is not changed. When a drawing in an
 open project is active, a new drawing starts empty with that project's defaults instead.
