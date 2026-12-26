@@ -1,5 +1,7 @@
 # Traverse Editor
 
+> For the upcoming raw observation and command editing workflow, see [[LSA Editor Preview]].
+
 **Ribbon:** Survey → Traverse
 
 ![Traverse Editor](https://raw.githubusercontent.com/wiki/chetjones003/GoSurvey/images/10-traverse.png)
